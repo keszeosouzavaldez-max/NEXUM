@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08090f">
-  <meta name="description" content="Formação gratuita em vibe coding e engenharia de software. Aulas em português, projetos, glossário e curadoria para criar com IA.">
+  <meta name="description" content="Formação gratuita em vibe coding e engenharia de software. Aulas em português, dossiês práticos, projetos, glossário e fontes para criar com IA.">
   <title>Academia — NEXUM</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/nexum-symbol.svg" type="image/svg+xml">
@@ -18,6 +18,8 @@
   <script src="curriculo/junior.js" defer></script>
   <script src="curriculo/pleno.js" defer></script>
   <script src="curriculo/senior.js" defer></script>
+  <script src="curriculo/dossies.js" defer></script>
+  <script src="curriculo/experimentos.js" defer></script>
   <script src="curriculo/catalogo.js" defer></script>
   <script src="curriculo/glossario.js" defer></script>
   <script src="academia.js" defer></script>
@@ -28,7 +30,7 @@
   <header class="header academy-header">
     <a class="brand" href="index.html" aria-label="NEXUM, início"><img class="brand-mark" src="assets/nexum-symbol.svg" width="32" height="32" alt="">NEXUM<span class="brand-dot">.</span></a>
     <nav class="academy-nav" aria-label="Navegação da academia">
-      <a href="#formacao">Formação</a><a href="#ferramentas">Ferramentas</a><a href="#glossario">Glossário</a><a href="#referencias">Biblioteca</a><a href="#pessoas">Pessoas</a>
+      <a href="#formacao">Formação</a><a href="#dossies">Dossiês</a><a href="#ferramentas">Ferramentas</a><a href="#glossario">Glossário</a><a href="#referencias">Biblioteca</a><a href="#pessoas">Pessoas</a>
     </nav>
     <button class="motion-toggle" type="button" hidden>Pausar movimento <span aria-hidden="true">Ⅱ</span></button>
   </header>
@@ -41,6 +43,7 @@
         <div class="academy-actions">
           <a href="#aula-fundamentos-ia" class="btn btn-primary">Começar do zero <span aria-hidden="true">↗</span></a>
           <a href="laboratorios/painel/index.html" class="quiet-link">Abrir painel de exemplo <span aria-hidden="true">↗</span></a>
+          <a href="#dossies" class="quiet-link">Explorar dossiês <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <aside class="academy-status" aria-labelledby="titulo-progresso">
@@ -72,12 +75,26 @@
       <div class="reader-grid">
         <details id="syllabus-menu" class="syllabus" open>
           <summary><span class="section-tag"><span>02 / SALA DE ESTUDO</span></span><strong>Índice da formação</strong><span class="syllabus-plus" aria-hidden="true">+</span></summary>
-          <nav id="lesson-menu" aria-label="Aulas e projetos"></nav>
+          <nav id="lesson-menu" aria-label="Aulas, projetos e dossiês"></nav>
         </details>
-        <article id="lesson-reader" class="lesson-panel" aria-label="Leitor de aulas e projetos">
+        <article id="lesson-reader" class="lesson-panel" aria-label="Leitor de aulas, projetos e dossiês">
           <p class="academy-message">Carregando o plano de aulas…</p>
         </article>
       </div>
+    </section>
+    <section id="dossies" class="section-wrap academy-section dossier-section" aria-labelledby="titulo-dossies">
+      <div class="section-heading">
+        <div><p class="section-tag"><span>DOSSIÊS / APROFUNDAMENTO</span> ALÉM DO CASO FELIZ</p><h2 id="titulo-dossies" tabindex="-1">O que os tutoriais <em>deixam de fora.</em></h2></div>
+        <p>Especificações, artigos e práticas de engenharia reunidos em português. Comece por um problema, experimente com dados fictícios e compare seu resultado com a evidência esperada.</p>
+      </div>
+      <p class="dossier-progress"><strong id="dossier-progress">Dossiês opcionais</strong><span>Escolha qualquer tema. O progresso é separado da formação principal.</span></p>
+      <form id="dossier-filters" class="academy-form" role="search" aria-label="Buscar dossiês de aprofundamento">
+        <div class="search-field"><label for="dossier-query">Buscar problema ou conceito</label><input type="search" id="dossier-query" placeholder="Ex.: timeout, foco, RAG" autocomplete="off"></div>
+        <div><label for="dossier-theme">Tema</label><select id="dossier-theme"><option value="">Todos os temas</option></select></div>
+      </form>
+      <p id="dossier-count" class="result-count" role="status"></p>
+      <div id="dossier-list" class="academy-card-grid"></div>
+      <p class="academy-message">Leitura, quizzes e práticas locais sem cadastro ou API. As fontes originais são opcionais e precisam de internet.</p>
     </section>
     <section id="ferramentas" class="section-wrap academy-section" aria-labelledby="titulo-ferramentas">
       <div class="section-heading">
@@ -91,7 +108,7 @@
     <section id="glossario" class="section-wrap academy-section" aria-labelledby="titulo-glossario">
       <div class="section-heading">
         <div><p class="section-tag"><span>04 / DECODIFICADOR</span> TERMOS TÉCNICOS</p><h2 id="titulo-glossario">Glossário <em>sem jargão.</em></h2></div>
-        <p>Pesquise em português ou pelo termo em inglês. Cada definição tem um exemplo no projeto e uma aula para aprofundar.</p>
+        <p>Pesquise em português ou pelo termo em inglês. Cada definição traz um exemplo e indica uma aula ou dossiê para aprofundar.</p>
       </div>
       <form id="glossary-filters" class="academy-form" role="search" aria-label="Buscar termos técnicos">
         <div class="search-field"><label for="term-query">Buscar termo ou sinônimo</label><input type="search" id="term-query" placeholder="Ex.: RAG, branch, depuração" autocomplete="off"></div>

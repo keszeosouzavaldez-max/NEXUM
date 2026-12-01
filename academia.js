@@ -5,6 +5,9 @@
   const levels = window.NexumCurriculum;
   const catalog = window.NexumCatalog;
   const glossary = window.NexumGlossary;
+  const dossierThemes = window.NexumDossiers?.themes || {};
+  const dossierLessons = window.NexumDossiers?.lessons || [];
+  const experiments = window.NexumExperiments || {};
   const reader = $('lesson-reader');
   if (!levels || levels.length !== 4 || !catalog || !glossary) {
     reader.textContent = 'Não foi possível abrir o currículo completo. Confira se os arquivos da pasta curriculo estão juntos e recarregue.';
@@ -19,6 +22,7 @@
   const levelNames = Object.fromEntries(levels.map(level => [level.id, level.name]));
   const routeForLesson = id => `aula-${id}`;
   const routeForProject = id => `projeto-${id}`;
+  const routeForDossier = id => `dossie-${id}`;
   const target = page => `#${page.key}`;
   const routeMap = new Map();
   const sequence = [];
@@ -34,6 +38,16 @@
   });
   const lessonPages = sequence.filter(page => page.type === 'lesson');
   const lessonIds = new Set(lessonPages.map(page => page.lesson.id));
+  // Keep these routes out of the required course sequence and its resume link.
+  const dossierPages = dossierLessons.map((lesson, index) => {
+    const page = {key:routeForDossier(lesson.id), type:'dossier', level:levels.find(level => level.id === lesson.level), lesson, index};
+    routeMap.set(page.key, page);
+    return page;
+  });
+  const dossierIds = new Set(dossierLessons.map(lesson => lesson.id));
+  const dossierIndex = dossierPages.map(page => ({page, searchable: normalize([
+    page.lesson.title, page.lesson.objective, page.lesson.keywords, dossierThemes[page.lesson.theme], page.level.name
+  ].join(' '))}));
   const sourceIndex = Object.entries(catalog.sources).map(([id, info]) => ({id, info, searchable: normalize(info.slice(0, 5).concat(info[6]).join(' '))}));
   const termIndex = glossary.map(term => ({
     term, title: normalize(term[0]), aliases: normalize(term[1]).split(' '),
@@ -55,7 +69,13 @@
     const saved = stored.grades?.[level.id];
     return [level.id, level.project.rubric.map((_, index) => Array.isArray(saved) && [0, 1, 2].includes(saved[index]) ? saved[index] : 0)];
   }));
-  let last = routeMap.has(stored.last) ? stored.last : null;
+  const dossierKey = 'nexum-dossiers-progress-v1';
+  let savedDossiers;
+  let dossierStorageAvailable = true;
+  try { savedDossiers = JSON.parse(localStorage.getItem(dossierKey) || '[]'); }
+  catch { /* A bad value should not block the curriculum. */ }
+  const dossierDone = new Set(Array.isArray(savedDossiers) ? savedDossiers.filter(id => dossierIds.has(id)) : []);
+  let last = routeMap.has(stored.last) && routeMap.get(stored.last).type !== 'dossier' ? stored.last : null;
   let current;
   let termLimit = 12;
   let sourceLimit = 9;
@@ -70,6 +90,12 @@
       storageAvailable = true;
     } catch { storageAvailable = false; }
   }
+  function persistDossiers() {
+    try {
+      localStorage.setItem(dossierKey, JSON.stringify([...dossierDone]));
+      dossierStorageAvailable = true;
+    } catch { dossierStorageAvailable = false; }
+  }
   function entry(level) {
     const first = level.lessons.find(lesson => !done.has(lesson.id));
     return routeMap.get(first ? routeForLesson(first.id) : routeForProject(level.id));
@@ -77,6 +103,7 @@
   const gradeTotal = level => grades.get(level.id).reduce((sum, score) => sum + score, 0);
   function isDone(page) {
     if (page.type === 'lesson') return done.has(page.lesson.id);
+    if (page.type === 'dossier') return dossierDone.has(page.lesson.id);
     const {rubric, scoring} = page.level.project;
     if (!scoring) return checklists.get(page.level.id).size === rubric.length;
     return gradeTotal(page.level) >= scoring.minimum && scoring.required.every(index => grades.get(page.level.id)[index] === 2);
@@ -115,6 +142,16 @@
       card.querySelector('.level-progress').textContent = `${level.lessons.filter(lesson => done.has(lesson.id)).length}/${level.lessons.length} aulas`;
     });
   }
+  function updateDossierMeters() {
+    const summary = dossierPages.length ? `${dossierDone.size} de ${dossierPages.length} dossiês concluídos${dossierStorageAvailable ? '' : ' nesta sessão'}` : 'Dossiês opcionais';
+    $('dossier-progress').textContent = summary;
+    $('dossier-list').querySelectorAll('[data-dossier-id]').forEach(card => {
+      const badge = card.querySelector('.dossier-state');
+      const complete = dossierDone.has(card.dataset.dossierId);
+      badge.dataset.complete = String(complete);
+      badge.textContent = complete ? 'Concluído' : 'A praticar';
+    });
+  }
   function renderLevels() {
     $('course-facts').innerHTML = `
       <span><b>${lessonPages.length}</b> aulas em português</span>
@@ -142,27 +179,55 @@
         <ol>${lessonLinks}<li><a class="project-link" href="${target(project)}"${current === project ? ' aria-current="location"' : ''}><span aria-hidden="true" class="lesson-number">◇</span><span>Projeto do nível</span>${isDone(project) ? '<span class="done-mark" aria-label="Concluído">✓</span>' : ''}</a></li></ol>
       </details>`;
     }).join('');
+    if (dossierPages.length) {
+      const links = dossierPages.map(page => `<li><a href="${target(page)}"${current === page ? ' aria-current="location"' : ''}><span class="lesson-number" aria-hidden="true">✧</span><span>${escape(page.lesson.title)}</span>${isDone(page) ? '<span class="done-mark" aria-label="Concluído">✓</span>' : ''}</a></li>`).join('');
+      menu.insertAdjacentHTML('beforeend', `<details class="menu-level" data-module="dossies"${current.type === 'dossier' || open.has('dossies') ? ' open' : ''}>
+        <summary>Dossiês opcionais <span>${dossierDone.size}/${dossierPages.length} <b aria-hidden="true">⌄</b></span></summary>
+        <ol>${links}</ol></details>`);
+    }
   }
   function sourceLink(id, label) {
     const [title, author, format, lang, , url] = catalog.sources[id];
     return `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer" class="quiet-link">${escape(label || title)} <span aria-hidden="true">↗</span><span class="sr-only"> (nova aba · ${escape(author)}, ${escape(format)}, ${escape(lang)})</span></a>`;
   }
-  function relatedSources(ids) {
-    return `<ul class="lesson-sources">${ids.map(id => `<li>${sourceLink(id)} <small>${escape(catalog.sources[id][1])} · ${escape(catalog.sources[id][3])}</small></li>`).join('')}</ul>`;
+  function relatedSources(ids, annotated = false) {
+    return `<ul class="lesson-sources">${ids.map(id => `<li>${sourceLink(id)} <small>${escape(catalog.sources[id][1])} · ${escape(catalog.sources[id][3])}</small>${annotated ? `<p class="lesson-source-note">${escape(catalog.sources[id][6])}</p>` : ''}</li>`).join('')}</ul>`;
   }
   const htmlList = (values, type) => `<${type}>${values.map(value => `<li>${escape(value)}</li>`).join('')}</${type}>`;
   const demoLink = '<a class="quiet-link" href="laboratorios/painel/index.html">Experimentar e baixar o painel <span aria-hidden="true">↗</span></a>';
   const apiLabLink = '<a class="quiet-link" href="laboratorios/api-local/index.html">Testar os estados da API e baixar o servidor de prática <span aria-hidden="true">↗</span></a>';
   function readerHeading(page, title, subtitle, caption) {
-    return `<header class="lesson-head"><p class="section-tag"><span>${escape(page.level.label)}</span> ${escape(caption)}</p>
+    const label = page.type === 'dossier' ? 'DOSSIÊ OPCIONAL' : page.level.label;
+    return `<header class="lesson-head"><p class="section-tag"><span>${escape(label)}</span> ${escape(caption)}</p>
       <h2 id="reader-title" tabindex="-1">${escape(title)}</h2><p>${escape(subtitle)}</p></header>`;
   }
+  function experimentContent(id) {
+    if (!id) return '';
+    const experiment = experiments[id];
+    if (!experiment) return '<p class="academy-message">O simulador não está disponível. Use os dados e valores esperados do exemplo para fazer o ensaio à mão.</p>';
+    return `<section class="lesson-section experiment" aria-labelledby="experiment-title">
+      <h3 id="experiment-title">${escape(experiment.title)}</h3><p>${escape(experiment.note)}</p>
+      <form id="lesson-experiment" class="academy-form experiment-form">
+        ${experiment.fields.map(([name, label, choices]) => `<div><label for="experiment-${escape(name)}">${escape(label)}</label><select id="experiment-${escape(name)}" name="${escape(name)}">${choices.map(([value, text]) => `<option value="${escape(value)}">${escape(text)}</option>`).join('')}</select></div>`).join('')}
+        <div class="experiment-run"><button class="outline-button" type="submit">Executar simulação</button></div>
+      </form>
+      <p id="experiment-summary" class="inline-status" role="status" aria-atomic="true"></p>
+      <div id="experiment-result" hidden><h4>Detalhes da execução</h4><ol id="experiment-details"></ol></div>
+    </section>`;
+  }
   function lessonContent(page) {
-    const lesson = page.lesson;
-    const supportingLab = lesson.id === 'api-http' ? apiLabLink : ['vibe-coding', 'javascript-estado', 'javascript-pratico', 'depuracao'].includes(lesson.id) ? demoLink : '';
+    const {lesson} = page;
+    const isDossier = page.type === 'dossier';
+    const supportingLab = lesson.id === 'api-http' ? apiLabLink : ['vibe-coding', 'javascript-estado', 'javascript-pratico', 'depuracao', 'testes-oraculo', 'foco-estados'].includes(lesson.id) ? demoLink : '';
     const demo = supportingLab ? `<p class="lesson-demo">${supportingLab}</p>` : '';
-    return `${readerHeading(page, lesson.title, lesson.objective, `AULA ${page.index + 1} DE ${page.level.lessons.length} · ${lesson.minutes} MIN ESTIMADOS`)}
+    const label = isDossier ? `${dossierThemes[lesson.theme]} · sugerido: ${page.level.name}` : `AULA ${page.index + 1} DE ${page.level.lessons.length}`;
+    const related = isDossier ? `<div class="lesson-section dossier-prerequisites"><a class="quiet-link" href="#dossies"><span aria-hidden="true">←</span> Todos os dossiês</a><p><strong>Quer revisar a base?</strong></p><ul>${lesson.prerequisites.map(id => {
+      const base = routeMap.get(routeForLesson(id));
+      return `<li><a class="quiet-link" href="${target(base)}">${escape(base.lesson.title)}</a></li>`;
+    }).join('')}</ul></div>` : '';
+    return `${readerHeading(page, lesson.title, lesson.objective, `${label} · ${lesson.minutes} MIN ESTIMADOS`)}
       <div class="lesson-body-content">
+        ${related}
         <div class="lesson-section"><h3>Entenda</h3>
           ${lesson.blocks.map(part => `<div class="concept"><h4>${escape(part.title)}</h4><p>${escape(part.text)}</p></div>`).join('')}
         </div>
@@ -174,17 +239,18 @@
           <p class="section-tag"><span>LABORATÓRIO</span> FAÇA NA SUA CÓPIA</p><h3 id="practice-title">${escape(lesson.lab.title)}</h3>
           ${htmlList(lesson.lab.steps, 'ol')}<h4>Como verificar</h4>${htmlList(lesson.lab.checks, 'ul')}${demo}
         </section>
+        ${experimentContent(lesson.lab.experiment)}
         <form id="lesson-quiz" class="lesson-section quiz">
           <p class="section-tag"><span>QUIZ</span> TESTE SE ENTENDEU</p>
           <fieldset><legend>${escape(lesson.quiz.prompt)}</legend>
             ${lesson.quiz.choices.map((choice, index) => `<label><input type="radio" name="answer" value="${index}" required> <span>${escape(choice)}</span></label>`).join('')}
           </fieldset><button class="outline-button" type="submit">Conferir resposta</button><p id="quiz-feedback" class="inline-status" role="status"></p>
         </form>
-        <div class="lesson-section"><h3>Continue com as fontes</h3>${relatedSources(lesson.refs)}
+        <div class="lesson-section"><h3>${isDossier ? 'Fontes e o que cada uma acrescenta' : 'Continue com as fontes'}</h3>${relatedSources(lesson.refs, isDossier)}
           <p><a class="quiet-link" href="#glossario">Consultar glossário <span aria-hidden="true">↓</span></a></p>
         </div>
       </div>
-      <div class="lesson-evidence"><label class="check"><input id="lesson-complete" type="checkbox"${isDone(page) ? ' checked' : ''}><span>Marcar aula como concluída após a prática</span></label><p id="lesson-status" class="inline-status" role="status"></p></div>`;
+      <div class="lesson-evidence"><label class="check"><input id="lesson-complete" type="checkbox"${isDone(page) ? ' checked' : ''}><span>${isDossier ? 'Marcar dossiê como concluído após a prática' : 'Marcar aula como concluída após a prática'}</span></label><p id="lesson-status" class="inline-status" role="status"></p></div>`;
   }
   function projectContent(page) {
     const project = page.level.project;
@@ -204,14 +270,18 @@
       </div>`;
   }
   function renderReader(page) {
-    const index = sequence.indexOf(page);
-    const back = sequence[index - 1];
-    const next = sequence[index + 1];
+    const isDossier = page.type === 'dossier';
+    const pages = isDossier ? dossierPages : sequence;
+    const index = pages.indexOf(page);
+    const back = pages[index - 1];
+    const next = pages[index + 1];
+    const indexLink = isDossier ? '<a class="outline-button" href="#dossies">Voltar aos dossiês <span aria-hidden="true">↗</span></a>' : '<a class="outline-button" href="#formacao">Voltar ao mapa <span aria-hidden="true">↑</span></a>';
     reader.dataset.level = page.level.id;
-    reader.innerHTML = (page.type === 'lesson' ? lessonContent(page) : projectContent(page)) + `
-      <nav class="lesson-nav" aria-label="Navegação entre aulas">
-        ${back ? `<a class="outline-button" href="${target(back)}"><span aria-hidden="true">←</span> Anterior</a>` : '<span></span>'}
-        ${next ? `<a class="btn btn-primary" href="${target(next)}">${next.type === 'project' ? 'Abrir projeto' : 'Próxima aula'} <span aria-hidden="true">↗</span></a>` : '<a class="outline-button" href="#formacao">Voltar ao mapa ↑</a>'}
+    reader.dataset.study = page.type;
+    reader.innerHTML = (page.type === 'project' ? projectContent(page) : lessonContent(page)) + `
+      <nav class="lesson-nav" aria-label="${isDossier ? 'Navegação entre dossiês' : 'Navegação entre aulas'}">
+        ${back ? `<a class="outline-button" href="${target(back)}"><span aria-hidden="true">←</span> Anterior</a>` : (isDossier ? indexLink : '<span></span>')}
+        ${next ? `<a class="btn btn-primary" href="${target(next)}">${next.type === 'project' ? 'Abrir projeto' : isDossier ? 'Próximo dossiê' : 'Próxima aula'} <span aria-hidden="true">↗</span></a>` : indexLink}
       </nav>`;
   }
   function visit(page, {track = false, move = false} = {}) {
@@ -220,7 +290,7 @@
       renderReader(page);
       renderMenu();
     }
-    if (track && last !== page.key) {last = page.key; persist();}
+    if (track && page.type !== 'dossier' && last !== page.key) {last = page.key; persist();}
     updateMeters();
     if (move) {
       const heading = $('reader-title');
@@ -231,8 +301,26 @@
   function respondToHash(move) {
     const page = routeMap.get(location.hash.slice(1));
     if (page) visit(page, {track:true, move});
+    else if (move && location.hash === '#dossies') {
+      const heading = $('titulo-dossies');
+      heading.focus({preventScroll:true});
+      heading.closest('.section-heading').scrollIntoView({block:'start', behavior:'instant'});
+    }
   }
   reader.addEventListener('submit', event => {
+    if (event.target.id === 'lesson-experiment') {
+      event.preventDefault();
+      const experiment = experiments[current.lesson.lab.experiment];
+      const result = experiment.run(Object.fromEntries(new FormData(event.target)));
+      $('experiment-details').replaceChildren(...result.details.map(detail => {
+        const item = document.createElement('li');
+        item.textContent = detail;
+        return item;
+      }));
+      $('experiment-result').hidden = false;
+      $('experiment-summary').textContent = result.summary;
+      return;
+    }
     if (event.target.id !== 'lesson-quiz') return;
     event.preventDefault();
     const answer = new FormData(event.target).get('answer');
@@ -244,7 +332,17 @@
   });
   reader.addEventListener('change', event => {
     const input = event.target;
-    if (input.id === 'lesson-complete' && current.type === 'lesson') {
+    if (input.form?.id === 'lesson-experiment' && !$('experiment-result').hidden) {
+      $('experiment-result').hidden = true;
+      $('experiment-summary').textContent = 'Configuração alterada. Execute novamente para ver os resultados.';
+    } else if (input.id === 'lesson-complete' && current.type === 'dossier') {
+      if (input.checked) dossierDone.add(current.lesson.id);
+      else dossierDone.delete(current.lesson.id);
+      persistDossiers();
+      renderMenu();
+      updateDossierMeters();
+      $('lesson-status').textContent = input.checked ? 'Dossiê marcado como concluído.' : 'Dossiê marcado como pendente.';
+    } else if (input.id === 'lesson-complete' && current.type === 'lesson') {
       if (input.checked) done.add(current.lesson.id);
       else done.delete(current.lesson.id);
       last = current.key;
@@ -289,6 +387,19 @@
   function setOptions(select, options) {
     options.forEach(([value, label]) => select.add(new Option(label, value)));
   }
+  function renderDossiers() {
+    const query = $('dossier-query').value;
+    const theme = $('dossier-theme').value;
+    const matches = dossierIndex.filter(({page, searchable}) => (!theme || page.lesson.theme === theme) && includes(searchable, query));
+    $('dossier-count').textContent = !dossierPages.length ? 'Os dossiês não foram carregados. Reabra a Academia com os arquivos completos.'
+      : matches.length ? `${matches.length} ${matches.length === 1 ? 'dossiê encontrado' : 'dossiês encontrados'}` : 'Nenhum dossiê encontrado. Tente outro termo ou tema.';
+    $('dossier-list').innerHTML = matches.map(({page}) => `<article class="reference-card dossier-card" data-dossier-id="${escape(page.lesson.id)}">
+      <p class="academy-kicker">${escape(dossierThemes[page.lesson.theme])}</p><h3>${escape(page.lesson.title)}</h3>
+      <p>${escape(page.lesson.objective)}</p><p class="dossier-meta">Nível sugerido: ${escape(page.level.name)} · ${page.lesson.minutes} min${page.lesson.lab.experiment ? ' · simulador' : ''}</p>
+      <div class="card-end"><a href="${target(page)}" class="quiet-link">Abrir dossiê<span class="sr-only">: ${escape(page.lesson.title)}</span> <span aria-hidden="true">↗</span></a><span class="dossier-state"></span></div>
+    </article>`).join('');
+    updateDossierMeters();
+  }
   function preserveMoreFocus(container, previousCount, selector) {
     const next = container.querySelectorAll(selector)[previousCount];
     if (next) next.focus();
@@ -306,9 +417,13 @@
     }
     const visible = matches.slice(0, termLimit);
     $('term-count').textContent = matches.length ? `${visible.length} de ${matches.length} ${matches.length === 1 ? 'termo' : 'termos'}` : 'Nenhum termo encontrado. Tente um sinônimo ou outro tema.';
-    $('term-list').innerHTML = visible.map(({term: [term, , category, definition, example, lesson]}) => `<article class="term-card">
-      <p class="academy-kicker">${escape(category)}</p><h3>${escape(term)}</h3><p>${escape(definition)}</p>
-      <p class="term-example"><strong>Exemplo:</strong> ${escape(example)}</p><a href="#${routeForLesson(lesson)}" class="quiet-link">Ir à aula <span class="sr-only">sobre ${escape(term)} </span><span aria-hidden="true">↗</span></a></article>`).join('');
+    $('term-list').innerHTML = visible.map(({term: [term, , category, definition, example, id]}) => {
+      const isDossier = dossierIds.has(id);
+      const key = isDossier ? routeForDossier(id) : routeForLesson(id);
+      const link = isDossier || lessonIds.has(id) ? `<a href="#${key}" class="quiet-link">${isDossier ? 'Ir ao dossiê' : 'Ir à aula'} <span class="sr-only">sobre ${escape(term)} </span><span aria-hidden="true">↗</span></a>` : '';
+      return `<article class="term-card"><p class="academy-kicker">${escape(category)}</p><h3>${escape(term)}</h3><p>${escape(definition)}</p>
+        <p class="term-example"><strong>Exemplo:</strong> ${escape(example)}</p>${link}</article>`;
+    }).join('');
     $('term-more').hidden = visible.length === matches.length;
   }
   function renderSources() {
@@ -348,6 +463,9 @@
     const button = event.target.closest('button');
     if (button) {toolPhase = button.dataset.phase; renderTools();}
   });
+  setOptions($('dossier-theme'), Object.entries(dossierThemes));
+  $('dossier-query').addEventListener('input', renderDossiers);
+  $('dossier-theme').addEventListener('change', renderDossiers);
   setOptions($('term-category'), [...new Set(glossary.map(term => term[2]))].sort().map(theme => [theme, theme]));
   setOptions($('source-level'), levels.map(level => [level.id, level.name]));
   setOptions($('source-format'), [...new Set(sourceIndex.map(({info}) => info[2]))].sort().map(format => [format, format]));
@@ -357,7 +475,7 @@
   $('term-category').addEventListener('change', resetTerms);
   $('source-query').addEventListener('input', resetSources);
   ['source-level', 'source-format', 'source-language'].forEach(id => $(id).addEventListener('change', resetSources));
-  ['glossary-filters', 'source-filters'].forEach(id => $(id).addEventListener('submit', event => event.preventDefault()));
+  ['dossier-filters', 'glossary-filters', 'source-filters'].forEach(id => $(id).addEventListener('submit', event => event.preventDefault()));
   $('term-more').addEventListener('click', () => {
     const previous = termLimit;
     termLimit += 12;
@@ -372,6 +490,7 @@
   });
   $('catalog-date').textContent = catalog.verified;
   renderLevels();
+  renderDossiers();
   renderTerms();
   renderSources();
   renderTools();
@@ -379,13 +498,13 @@
   if (window.matchMedia('(max-width: 860px)').matches) $('syllabus-menu').open = false;
   const deepLink = routeMap.get(location.hash.slice(1));
   visit(deepLink || resume(), {track: Boolean(deepLink)});
-  if (deepLink) requestAnimationFrame(() => respondToHash(true));
+  if (deepLink || location.hash === '#dossies') requestAnimationFrame(() => respondToHash(true));
   window.addEventListener('hashchange', () => respondToHash(true));
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a');
     const href = link?.getAttribute('href');
-    if (href && href === location.hash && routeMap.has(href.slice(1))) {
+    if (href && href === location.hash && (href === '#dossies' || routeMap.has(href.slice(1)))) {
       event.preventDefault();
       respondToHash(true);
     }

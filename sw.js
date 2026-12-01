@@ -2,7 +2,7 @@
 'use strict';
 
 // Bump this whenever a file in PRECACHE changes, so a previous release stays intact until the new one is complete.
-const RELEASE = '2026-12-01.3';
+const RELEASE = '2026-12-01.4';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `nexum-pwa:${encodeURIComponent(SCOPE.pathname)}:`;
 const CACHE = PREFIX + RELEASE;
@@ -10,7 +10,7 @@ const PRECACHE = [
   'index.html', 'academia.html', 'offline.html', 'manifest.webmanifest',
   'styles.css', 'academia.css', 'pwa.css', 'app.js', 'academia.js', 'motion.js', 'pwa.js',
   'curriculo/iniciante.js', 'curriculo/junior.js', 'curriculo/pleno.js', 'curriculo/senior.js',
-  'curriculo/catalogo.js', 'curriculo/glossario.js',
+  'curriculo/dossies.js', 'curriculo/experimentos.js', 'curriculo/catalogo.js', 'curriculo/glossario.js',
   'assets/nexum-symbol.svg', 'assets/nexum-logo.svg', 'assets/icon-192.png', 'assets/icon-512.png',
   'assets/icon-maskable.png', 'assets/apple-touch-icon.png',
   'vendor/fonts/dm-sans-latin.woff2', 'vendor/fonts/space-grotesk-latin.woff2',

@@ -132,11 +132,13 @@ test('precache contains core routes and local dependencies and waits for the com
   assert.ok(sw.files.has('nexum-pwa:%2Foutro%2F:old'));
 });
 
-test('a missing resource cannot produce a ready first install', async () => {
-  const sw = sandbox();
-  sw.unavailable('curriculo/senior.js');
-  await assert.rejects(sw.lifetime('install'), /Network error/);
-  assert.equal(await sw.status(), false);
+test('an incomplete curriculum or dossier pack cannot produce a ready first install', async () => {
+  for (const path of ['curriculo/senior.js', 'curriculo/dossies.js', 'curriculo/experimentos.js']) {
+    const sw = sandbox();
+    sw.unavailable(path);
+    await assert.rejects(sw.lifetime('install'), /Network error/);
+    assert.equal(await sw.status(), false);
+  }
 });
 
 test('offline routes resolve aliases and leave unrelated traffic alone', async () => {
@@ -147,6 +149,9 @@ test('offline routes resolve aliases and leave unrelated traffic alone', async (
   sw.goOffline();
   assert.equal(await (await sw.route(absolute(''), nav)).text(), absolute('index.html'));
   assert.equal(await (await sw.route(absolute('academia.html?teste=1'), nav)).text(),absolute('academia.html'));
+  for (const path of ['curriculo/dossies.js', 'curriculo/experimentos.js']) {
+    assert.equal(await (await sw.route(absolute(path))).text(),absolute(path));
+  }
   assert.equal(await (await sw.route(absolute('laboratorios/painel/'), nav)).text(), absolute('laboratorios/painel/index.html'));
   const fallback = await sw.route(absolute('desconhecido/mais'), nav);
   assert.equal(fallback.status,302);

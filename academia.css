@@ -167,6 +167,27 @@
 .method {background:linear-gradient(135deg,#17122c,#0e1019 60%)}
 .method p:not(.section-tag) {max-width:75ch;color:var(--academy-muted);line-height:1.75;margin-top:1rem}
 
+/* Dossiês: mesmos controles do leitor, com progresso próprio. */
+.dossier-section {background:radial-gradient(ellipse at 15% 5%,#32214b48,transparent 60%)}
+.dossier-section .section-heading {scroll-margin-top:1rem}
+.dossier-progress {display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;padding:.8rem 1rem;margin-bottom:1.1rem;border-left:2px solid #bca4ff;background:#191728;color:var(--academy-muted);font-size:.86rem;line-height:1.55}
+.dossier-progress strong {color:#e1d3ff}
+.dossier-card .academy-kicker {color:#d2bafa}
+.dossier-card:focus-within {border-color:#c8acec}
+.dossier-card .dossier-meta {font-size:.78rem}
+.dossier-card .card-end {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.45rem .8rem}
+.dossier-state {color:var(--academy-muted);font-size:.75rem}
+.dossier-state[data-complete=true] {color:var(--academy-ice);font-weight:700}
+.lesson-panel[data-study=dossier] {border-top-color:#c8acec}
+.dossier-prerequisites p {margin-top:.65rem}
+.dossier-prerequisites ul {margin-top:.3rem}
+.lesson-sources .lesson-source-note {color:var(--academy-muted);margin-top:.18rem}
+.experiment h3 + p {margin-top:.55rem}
+.experiment-form {margin-top:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.experiment-run button {min-height:43px}
+.experiment #experiment-summary {margin-top:.85rem;font-weight:700}
+.experiment #experiment-summary:empty {margin:0}
+
 @media (max-width:1020px) {
   .academy-page .academy-header {flex-wrap:wrap;height:auto;padding-top:1rem;padding-bottom:1rem}
   .academy-page .academy-nav {order:3;width:100%;justify-content:flex-start}
