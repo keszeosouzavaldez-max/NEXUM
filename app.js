@@ -78,10 +78,10 @@ document.getElementById('copy-prompt').addEventListener('click', async () => {
 
 // The mission deck is a choice, not a carousel: every option stays keyboard accessible.
 const missionOptions = {
-  comecar: {message:'Conheça os fundamentos e aprenda a conversar com a IA de forma consciente.', label:'Explorar IA do zero', href:'#trilhas'},
-  estudar: {message:'Experimente criar um plano de estudos adaptado à sua rotina e ao seu nível.', label:'Ver desafio de estudos', href:'#desafios'},
-  trabalhar: {message:'Estruture um pedido para organizar tarefas ou desenvolver uma ideia, sem compartilhar informações confidenciais.', label:'Abrir o laboratório', href:'#laboratorio'},
-  criar: {message:'Dê os primeiros passos para transformar uma ideia em protótipo com vibe coding.', label:'Explorar trilhas', href:'#trilhas'}
+  comecar: {message:'Conheça os fundamentos e aprenda a conversar com a IA de forma consciente.', label:'Explorar IA do zero', href:'academia.html#aula-fundamentos-ia'},
+  estudar: {message:'Pratique com um tutor de IA, faça exercícios e confira fontes e respostas por conta própria.', label:'Ver aula de estudos', href:'academia.html#aula-pesquisa-estudos'},
+  trabalhar: {message:'Organize tarefas com critérios de revisão, sem compartilhar informações confidenciais.', label:'Ver aula de IA no trabalho', href:'academia.html#aula-ia-no-trabalho'},
+  criar: {message:'Dê os primeiros passos para transformar uma ideia em protótipo que você sabe testar.', label:'Ir à aula de vibe coding', href:'academia.html#aula-vibe-coding'}
 };
 document.querySelectorAll('.mission-card').forEach(card => card.addEventListener('click', () => {
   const option = missionOptions[card.dataset.mission];

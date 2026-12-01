@@ -3,8 +3,11 @@
   'use strict';
   const button = document.querySelector('.motion-toggle');
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let active = !media.matches;
-  let userOverride = false;
+  const preferenceKey = 'nexum-motion-v1';
+  let storedPreference;
+  try { storedPreference = sessionStorage.getItem(preferenceKey); } catch { /* The control still works without storage. */ }
+  let userOverride = storedPreference === 'on' || storedPreference === 'off';
+  let active = userOverride ? storedPreference === 'on' : !media.matches;
   let activeCard = null;
 
   function resetCard(card) {
@@ -17,7 +20,6 @@
     document.documentElement.classList.toggle('motion-paused', !active);
     if (button) {
       button.hidden = false;
-      button.setAttribute('aria-pressed', String(active));
       button.innerHTML = active ? 'Pausar movimento <span aria-hidden="true">Ⅱ</span>' : 'Ativar movimento <span aria-hidden="true">▶</span>';
     }
     if (!active) {
@@ -27,11 +29,16 @@
     document.dispatchEvent(new CustomEvent('nexum:motion', {detail: {active}}));
   }
   window.NexumMotion = {isActive: () => active};
-  if (button) button.addEventListener('click', () => {userOverride=true;active=!active;update();});
+  if (button) button.addEventListener('click', () => {
+    userOverride = true;
+    active = !active;
+    try { sessionStorage.setItem(preferenceKey, active ? 'on' : 'off'); } catch { /* Only the current page keeps the choice. */ }
+    update();
+  });
   media.addEventListener('change', event => {if (!userOverride) {active=!event.matches;update();}});
   update();
 
-  const revealSelector = '.section-heading, .intro-section > div, .mission-card, .mission-result, .track, .resource, .challenge, .lab-copy, .prompt-card, .safety > div, .safety ul';
+  const revealSelector = '.section-heading, .intro-section > div, .mission-card, .mission-result, .track, .resource, .challenge, .lab-copy, .prompt-card, .safety > div, .safety ul, .academy-invite-inner';
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
@@ -57,7 +64,7 @@
       if (node.nodeType === 1) addReveals(node);
     }))).observe(resourceList, {childList:true});
   }
-  const cardSelector = '.mission-card, .resource, .track, .challenge';
+  const cardSelector = '.mission-card, .resource, .track, .challenge, .level-card, .creator-card';
   document.addEventListener('pointermove', event => {
     if (!active || event.pointerType === 'touch') return;
     const card = event.target.closest(cardSelector);

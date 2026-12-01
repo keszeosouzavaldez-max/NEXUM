@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090f">
+  <meta name="description" content="Formação gratuita em vibe coding e engenharia de software. Aulas em português, projetos, glossário e curadoria para criar com IA.">
+  <title>Academia — NEXUM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="academia.css">
+  <script src="curriculo/iniciante.js" defer></script>
+  <script src="curriculo/junior.js" defer></script>
+  <script src="curriculo/pleno.js" defer></script>
+  <script src="curriculo/senior.js" defer></script>
+  <script src="curriculo/catalogo.js" defer></script>
+  <script src="curriculo/glossario.js" defer></script>
+  <script src="academia.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body class="academy-page">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header academy-header">
+    <a class="brand" href="index.html" aria-label="NEXUM, início"><span class="brand-icon" aria-hidden="true">✳</span> NEXUM<span class="brand-dot">.</span></a>
+    <nav class="academy-nav" aria-label="Navegação da academia">
+      <a href="#formacao">Formação</a><a href="#ferramentas">Ferramentas</a><a href="#glossario">Glossário</a><a href="#referencias">Biblioteca</a><a href="#pessoas">Pessoas</a>
+    </nav>
+    <button class="motion-toggle" type="button" hidden>Pausar movimento <span aria-hidden="true">Ⅱ</span></button>
+  </header>
+  <main id="conteudo">
+    <section id="formacao" class="section-wrap academy-hero" aria-labelledby="titulo-formacao">
+      <div class="academy-intro">
+        <p class="academy-kicker"><span class="pulse" aria-hidden="true"></span> NEXUM / ACADEMIA <span class="slash">/</span> FORMAÇÃO ABERTA</p>
+        <h1 id="titulo-formacao">Aprenda a criar.<br><em>Aprenda a manter.</em></h1>
+        <p>Do primeiro prompt à engenharia de um produto. Aprenda a construir com IA sem depender dela para explicar, testar ou corrigir o próprio trabalho.</p>
+        <div class="academy-actions">
+          <a href="#aula-fundamentos-ia" class="btn btn-primary">Começar do zero <span aria-hidden="true">↗</span></a>
+          <a href="laboratorios/painel/index.html" class="quiet-link">Abrir painel de exemplo <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside class="academy-status" aria-labelledby="titulo-progresso">
+        <div class="academy-status-top" aria-hidden="true"><span>TERMINAL / FORMAÇÃO</span><span>● LOCAL</span></div>
+        <div class="study-orbit" aria-hidden="true"><i></i><i></i><i></i><b>✳</b></div>
+        <div class="academy-status-inner">
+          <h2 id="titulo-progresso">Sua jornada</h2>
+          <div class="academy-meter"><progress id="course-progress" value="0" max="100" aria-labelledby="titulo-progresso"></progress><strong id="course-percent" aria-hidden="true">0%</strong></div>
+          <p id="course-count" aria-live="polite">Progresso neste navegador</p>
+          <a id="course-resume" class="quiet-link" href="#aula-fundamentos-ia">Abrir primeira aula <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+      <div class="academy-facts" id="course-facts"></div>
+      <noscript><p class="academy-message">A academia interativa precisa de JavaScript. <a href="index.html">Volte à página inicial</a> ou consulte o <a href="https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Getting_started/Your_first_website">guia em português da MDN</a>.</p></noscript>
+    </section>
+    <section id="niveis" class="section-wrap academy-map" aria-labelledby="titulo-niveis">
+      <div class="section-heading">
+        <div><p class="section-tag"><span>01 / MAPA</span> PRÁTICA PROGRESSIVA</p><h2 id="titulo-niveis">Escolha seu <em>ponto de entrada.</em></h2></div>
+        <p>Um mesmo Painel de Tarefas evolui em quatro entregas. Faça em ordem ou vá direto à competência que quer praticar.</p>
+      </div>
+      <ol id="level-list" class="level-grid"></ol>
+    </section>
+    <section id="sala" class="section-wrap academy-class" aria-label="Sala de estudo">
+      <div class="reader-grid">
+        <details id="syllabus-menu" class="syllabus" open>
+          <summary><span class="section-tag"><span>02 / SALA DE ESTUDO</span></span><strong>Índice da formação</strong><span class="syllabus-plus" aria-hidden="true">+</span></summary>
+          <nav id="lesson-menu" aria-label="Aulas e projetos"></nav>
+        </details>
+        <article id="lesson-reader" class="lesson-panel" aria-label="Leitor de aulas e projetos">
+          <p class="academy-message">Carregando o plano de aulas…</p>
+        </article>
+      </div>
+    </section>
+    <section id="ferramentas" class="section-wrap academy-section" aria-labelledby="titulo-ferramentas">
+      <div class="section-heading">
+        <div><p class="section-tag"><span>03 / OFICINA</span> COMBINE FERRAMENTAS</p><h2 id="titulo-ferramentas">Monte seu <em>kit de criação.</em></h2></div>
+        <p>Não existe uma ferramenta para tudo. Comece com navegador e editor; adicione IA, Git, testes ou hospedagem conforme aparecer uma necessidade real.</p>
+      </div>
+      <div id="tool-filters" class="academy-filters" role="group" aria-label="Etapa do fluxo de criação"></div>
+      <div id="tool-list" class="academy-card-grid"></div>
+      <p class="academy-message">Sem assinatura no percurso principal. As ferramentas comerciais são opcionais; confira condições, conta e limites no link oficial antes de usar.</p>
+    </section>
+    <section id="glossario" class="section-wrap academy-section" aria-labelledby="titulo-glossario">
+      <div class="section-heading">
+        <div><p class="section-tag"><span>04 / DECODIFICADOR</span> TERMOS TÉCNICOS</p><h2 id="titulo-glossario">Glossário <em>sem jargão.</em></h2></div>
+        <p>Pesquise em português ou pelo termo em inglês. Cada definição tem um exemplo no projeto e uma aula para aprofundar.</p>
+      </div>
+      <form id="glossary-filters" class="academy-form" role="search" aria-label="Buscar termos técnicos">
+        <div class="search-field"><label for="term-query">Buscar termo ou sinônimo</label><input type="search" id="term-query" placeholder="Ex.: RAG, branch, depuração" autocomplete="off"></div>
+        <div><label for="term-category">Tema</label><select id="term-category"><option value="">Todos os temas</option></select></div>
+      </form>
+      <p id="term-count" class="result-count" role="status"></p>
+      <div id="term-list" class="term-grid"></div>
+      <button id="term-more" class="outline-button see-more" type="button" hidden>Ver mais termos <span aria-hidden="true">↓</span></button>
+    </section>
+    <section id="referencias" class="section-wrap academy-section" aria-labelledby="titulo-referencias">
+      <div class="section-heading">
+        <div><p class="section-tag"><span>05 / BIBLIOTECA</span> CURADORIA EDITORIAL</p><h2 id="titulo-referencias">Fontes para <em>ir mais fundo.</em></h2></div>
+        <p>Documentação oficial, cursos abertos e aulas no YouTube. Veja a autoria, o idioma e por onde começar em cada referência.</p>
+      </div>
+      <form id="source-filters" class="academy-form library-form" role="search" aria-label="Buscar materiais de estudo">
+        <div class="search-field"><label for="source-query">Buscar conteúdo</label><input type="search" id="source-query" placeholder="Ex.: Git, SQLite, acessibilidade" autocomplete="off"></div>
+        <div><label for="source-level">Nível</label><select id="source-level"><option value="">Todos os níveis</option></select></div>
+        <div><label for="source-format">Formato</label><select id="source-format"><option value="">Todos os formatos</option></select></div>
+        <div><label for="source-language">Idioma</label><select id="source-language"><option value="">Todos os idiomas</option><option value="pt">Com português</option><option value="en">Com inglês</option></select></div>
+      </form>
+      <p id="source-count" class="result-count" role="status"></p>
+      <div id="source-list" class="academy-card-grid"></div>
+      <button id="source-more" class="outline-button see-more" type="button" hidden>Ver mais materiais <span aria-hidden="true">↓</span></button>
+      <p class="academy-message">Leitura e vídeos podem ser abertos sem comprar um curso. Acesso a exercícios externos, certificados ou ferramentas pode pedir conta ou ter custo. Vídeos abrem no YouTube. Curadoria inicial: <span id="catalog-date"></span>.</p>
+    </section>
+    <section id="pessoas" class="section-wrap academy-section academy-creators" aria-labelledby="titulo-pessoas">
+      <div class="section-heading">
+        <div><p class="section-tag"><span>06 / REFERÊNCIAS HUMANAS</span> SIGA O TRABALHO</p><h2 id="titulo-pessoas">Pessoas para <em>aprender com.</em></h2></div>
+        <p>Escolhidas pelo material aberto que ajuda em uma competência da formação. Comece pelo conteúdo indicado, não só pelo perfil.</p>
+      </div>
+      <div id="people-list" class="academy-card-grid"></div>
+    </section>
+    <section class="section-wrap academy-section method" aria-labelledby="titulo-metodo">
+      <p class="section-tag"><span>07 / COMO ESTUDAR</span> EVIDÊNCIA ACIMA DE APARÊNCIA</p>
+      <h2 id="titulo-metodo">Leia, pratique, <em>prove.</em></h2>
+      <p>Use a aula para entender, o laboratório para errar com segurança e o projeto para provar o que aprendeu. Guarde no seu portfólio o problema, decisões, antes e depois, testes e uma limitação conhecida.</p>
+      <p>Iniciante, Júnior, Pleno e Sênior descrevem o escopo da prática, não equivalência a um cargo. Experiência profissional depende de entregas reais, colaboração, feedback e responsabilidade ao longo do tempo. O tempo das aulas é estimado; projetos levam o tempo que seus testes e revisão exigirem.</p>
+      <p>O progresso é salvo neste navegador, sem conta ou sincronização. Não são enviados exercícios ou respostas à IA pelo site. Use dados fictícios nas práticas.</p>
+    </section>
+  </main>
+  <footer class="footer section-wrap academy-footer">
+    <div><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">✳</span> NEXUM<span class="brand-dot">.</span></a><p>O futuro se aprende fazendo.</p></div>
+    <div class="footer-links"><a href="index.html">Início</a><a href="index.html#laboratorio">Laboratório de prompts</a><a href="#formacao">Voltar ao topo ↑</a></div>
+    <div class="footer-end">FORMAÇÃO ABERTA<br><span>ESTUDE. CRIE. REVISE.</span></div>
+  </footer>
+</body>
+</html>

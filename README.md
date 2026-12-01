@@ -1,25 +1,41 @@
 # NEXUM
 
-Uma primeira versão estática de uma plataforma de aprendizado prático em IA e vibe coding. Inclui duas trilhas, biblioteca de materiais externos, laboratório de prompts, desafios e orientações de uso responsável.
+Formação aberta e prática em IA, vibe coding e engenharia de software. A página inicial tem portal 3D, cartas de missão, trilhas rápidas e laboratório de prompts. A **Academia** (`academia.html`) organiza quatro níveis em um leitor de aulas, com exemplos copiáveis, exercícios, quizzes, projetos, guia de ferramentas, glossário e fontes externas.
 
 ## Executar
 
-Abra `index.html` em um navegador moderno ou sirva a pasta por HTTP, por exemplo:
+Abra `index.html` em um navegador moderno ou sirva a pasta por HTTP. Com Python 3, na raiz do projeto:
 
 ```sh
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Acesse `http://localhost:8000`. Não há dependências de instalação ou backend. A cena 3D usa Three.js 0.160.1, incluído em `vendor/` com sua licença MIT. As fontes tipográficas são carregadas do Google Fonts quando há conexão; fontes locais são usadas como alternativa.
+Acesse `http://127.0.0.1:8000` e entre em **Formação**. Prefira HTTP local para que o progresso fique na mesma origem entre as páginas; a persistência de páginas `file://` depende do navegador. Não há backend, instalação de dependências ou acesso a uma API para rodar o site. As fontes são carregadas do Google Fonts quando disponíveis; fontes locais são usadas como alternativa. Three.js 0.160.1 está em `vendor/` com licença MIT.
 
-## Experiência 3D e acessibilidade
+## Como a formação funciona
 
-A cena WebGL é gerada por código: portal inspirado em torii, cristal, órbitas e partículas. A animação responde ao movimento do ponteiro e pausa quando a cena sai da tela ou a aba fica oculta. As cartas de missão são botões acessíveis por teclado e sugerem caminhos conforme a escolha. Cartas e conteúdos também têm iluminação interativa e revelação ao rolar. O botão permite pausar ou retomar o movimento do site; a preferência do sistema por movimento reduzido inicia a experiência pausada. Quando WebGL não está disponível, uma arte estática em CSS aparece no lugar e o controle de movimento permanece acessível.
+1. **Iniciante:** pratique IA em estudos e no trabalho, defina critérios de prompt e construa um painel HTML, CSS e JavaScript.
+2. **Júnior:** entregue o painel com Git, regras testáveis, fluxo acessível, documentação e prévia reproduzível.
+3. **Pleno:** evolua para uma API local, SQL, permissões, testes de integração, CI/CD e ensaio de rollback.
+4. **Sênior:** registre decisões, supervisione assistência de IA, compare resultados e demonstre falha e recuperação. A rubrica avalia as evidências de um capstone, não certifica senioridade profissional.
 
-## Privacidade e progresso
+A formação e os exercícios principais não exigem assinatura. Alguns exercícios avançados pedem ferramentas locais abertas (por exemplo, Git, Node.js e Playwright). Hospedagem, modelos/serviços externos e contas são opcionais. Use apenas dados fictícios nos laboratórios.
 
-As etapas e os desafios concluídos são guardados no `localStorage` do navegador e não são enviados a um servidor por este projeto. Limpar os dados do navegador apaga o progresso. O laboratório monta texto no próprio navegador e não envia prompts a ferramentas de IA; o usuário pode copiar o texto manualmente. Navegar para recursos externos está sujeito às políticas desses serviços.
+## Laboratórios e validação
 
-## Curadoria e limitações
+- `laboratorios/painel/`: exemplo interativo de formulário, estado, filtro e persistência local. A própria página oferece os três arquivos para estudo.
+- `laboratorios/api-local/`: simulador estático de respostas HTTP. Com Node.js, `node laboratorios/api-local/server.cjs` sobe a versão didática em `http://127.0.0.1:3000/?real=1`. Encerre com Ctrl+C. O servidor só fica no loopback e não é uma aplicação para publicação.
+- `node --test tests/academy.test.cjs`: valida currículo, rubricas, referências internas, arquivos da página e os cenários HTTP do laboratório. Use Node.js LTS compatível (24 ou mais recente).
 
-A seleção inicial foi pesquisada em 01/12/2026. Os links externos, idiomas, conteúdos e planos podem mudar; verifique disponibilidade e condições antes de divulgar. Alguns serviços podem exigir cadastro ou oferecer recursos pagos. Vídeos são vinculados diretamente ao YouTube. O projeto é um MVP e não inclui autenticação, sincronização entre dispositivos, backend, publicação automática nem revisão de segurança para produtos gerados por IA.
+## Conteúdo e manutenção
+
+- `curriculo/iniciante.js`, `junior.js`, `pleno.js` e `senior.js`: conteúdo por etapa. Mantenha os IDs das aulas estáveis para os links `academia.html#aula-<id>` e o progresso. Os projetos usam `#projeto-<nivel>`.
+- `curriculo/catalogo.js`: fontes oficiais/originais, recomendações e condições de ferramentas. Prefira links para o material de origem, explique por que foi incluído e verifique idioma, acesso e plano antes de atualizar a data da curadoria.
+- `curriculo/glossario.js`: liga uma definição e um exemplo à aula relevante. Adicione sinônimos para siglas e termos em inglês.
+- Links externos e exemplos: use os links originais e respeite licenças. Vídeos abrem no YouTube; o site não copia o conteúdo nem exige um plano pago para avançar. Catálogo inicial revisado em 01/12/2026. Planos, cadastros, certificados e disponibilidade podem mudar.
+
+## Movimento, privacidade e progresso
+
+A página inicial mantém a cena WebGL e alternativa estática, as cartas com luz ao ponteiro e o controle de movimento. Os efeitos respeitam a preferência de movimento reduzido. Pause ou reative pelo botão: a escolha acompanha a navegação na mesma aba. O portal deixa de atualizar fora da tela ou com a aba oculta.
+
+O progresso da Academia, as etapas rápidas da página inicial e as tarefas da demonstração usam chaves distintas no `localStorage`. Limpar os dados do navegador afeta o progresso; não há conta nem sincronização. Quizzes e laboratório de prompts são processados no navegador e não enviam respostas a modelos. Seguir links externos ou carregar fontes externas está sujeito às políticas dos serviços respectivos.

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090f">
+  <title>Painel de Tarefas — Laboratório NEXUM</title>
+  <link rel="stylesheet" href="painel.css">
+  <script src="painel.js" defer></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="../../academia.html#aula-javascript-estado">← Voltar à aula</a>
+    <p class="kicker">NEXUM / LABORATÓRIO 01</p>
+    <h1>Painel de Tarefas</h1>
+    <p>Exemplo para estudar, não uma conta. Adicione uma tarefa fictícia, conclua-a e recarregue para verificar a persistência neste navegador.</p>
+    <section aria-labelledby="titulo-painel">
+      <h2 id="titulo-painel">Sua lista de prática</h2>
+      <form id="tarefa">
+        <label for="titulo">Nome da tarefa</label>
+        <div class="row">
+          <input id="titulo" name="titulo" placeholder="Ex.: Revisar HTML" maxlength="80" required>
+          <button type="submit">Adicionar tarefa</button>
+        </div>
+      </form>
+      <p id="mensagem" role="status"></p>
+      <div class="row toolbar">
+        <strong id="contador">0 de 0 pendentes</strong>
+        <label for="filtro">Mostrar
+          <select id="filtro">
+            <option value="todas">Todas</option>
+            <option value="pendentes">Pendentes</option>
+            <option value="concluidas">Concluídas</option>
+          </select>
+        </label>
+      </div>
+      <p id="vazio">Nenhuma tarefa ainda. Adicione uma para começar.</p>
+      <ul id="tarefas" aria-label="Tarefas cadastradas"></ul>
+      <noscript>Ative JavaScript no seu navegador para experimentar o painel.</noscript>
+    </section>
+    <aside aria-labelledby="titulo-codigo">
+      <h2 id="titulo-codigo">Abra o código no seu editor</h2>
+      <p>Baixe estes três arquivos na mesma pasta e abra <code>index.html</code>. Não é preciso executar um instalador, criar uma conta ou usar uma API.</p>
+      <ul class="downloads">
+        <li><a href="index.html" download="index.html">HTML ↓</a></li>
+        <li><a href="painel.css" download>CSS ↓</a></li>
+        <li><a href="painel.js" download>JS ↓</a></li>
+      </ul>
+      <p>Leia na ordem <strong>formulário → eventos → estado → renderização</strong>. Depois, mude um rótulo e teste se tudo continua funcionando.</p>
+    </aside>
+  </main>
+</body>
+</html>

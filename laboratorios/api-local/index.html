@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090f">
+  <title>Laboratório de HTTP — NEXUM</title>
+  <style>
+    :root {color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#0a0b13;color:#f0f3fc;--accent:#b5f9ef;--line:#3b4055;--muted:#b6bad0}
+    * {box-sizing:border-box}
+    body {margin:0}
+    main {width:min(100% - 2rem,45rem);margin:2rem auto 4rem}
+    h1 {font-size:clamp(2.35rem,7vw,4rem);line-height:1;letter-spacing:-.055em;margin:.6rem 0}
+    h2 {font-size:1.25rem;margin:0}
+    p,li {color:var(--muted)}
+    a {color:var(--accent);text-underline-offset:.25em}
+    .kicker {color:#c4a6ff;font:700 .75rem monospace;letter-spacing:.16em;margin:2.5rem 0 .6rem}
+    section,aside {padding:clamp(1rem,4vw,1.75rem);background:#171825;border:1px solid var(--line);margin:1.25rem 0}
+    fieldset {margin:0;padding:0;border:0}
+    legend, label {font-weight:700;color:#f0f3fc}
+    select,button {font:inherit;padding:.55rem;border-radius:.25rem;border:1px solid #5b607b}
+    select {background:#10121f;max-width:100%}
+    button {background:var(--accent);color:#102020;font-weight:700;cursor:pointer}
+    .row {display:flex;align-items:end;gap:.65rem;flex-wrap:wrap;margin-block:1rem}
+    .row label {display:grid;gap:.28rem}
+    #resultado {margin:0;color:var(--accent);font-weight:700;min-height:1.6rem}
+    #payload {background:#090b14;border:1px solid var(--line);padding:.85rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:3rem;color:#d5f6ef;font:.82rem/1.5 ui-monospace,monospace}
+    :focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+  </style>
+</head>
+<body>
+  <main>
+    <a id="voltar-aula" href="../../academia.html#aula-api-http">← Voltar à aula (na Academia)</a>
+    <p class="kicker">NEXUM / LABORATÓRIO 02</p>
+    <h1>Quando a API responde — ou não</h1>
+    <p>Veja como status HTTP, JSON e tempo limite mudam o que a interface informa. Os dados são fictícios; a demonstração no site não faz chamadas de API.</p>
+    <section aria-labelledby="experimento">
+      <h2 id="experimento">Experimente uma resposta</h2>
+      <p id="modo">Simulação no navegador.</p>
+      <form id="cenarios">
+        <div class="row"><label for="cenario">Cenário
+          <select id="cenario">
+            <option value="normal">200 · Tarefa encontrada</option>
+            <option value="vazio">200 · Lista vazia</option>
+            <option value="invalido">200 · JSON fora do contrato</option>
+            <option value="indisponivel">503 · Serviço indisponível</option>
+            <option value="lento">Tempo limite</option>
+            <option value="sem-rede">Falha de rede (simulada)</option>
+          </select></label>
+          <button type="submit" id="enviar">Consultar tarefas</button>
+        </div>
+      </form>
+      <p id="resultado" role="status">Escolha um cenário e consulte.</p>
+      <pre id="payload" aria-label="Resposta HTTP ou estado da conexão"></pre>
+      <noscript>Ative JavaScript no navegador para usar o simulador.</noscript>
+    </section>
+    <aside id="instalacao-api" aria-labelledby="local">
+      <h2 id="local">Agora veja a requisição de verdade</h2>
+      <ol>
+        <li>Com Node.js instalado, baixe <a href="server.cjs" download>server.cjs ↓</a> e <a href="index.html" download="index.html">index.html ↓</a> para a mesma pasta.</li>
+        <li>Abra um terminal nessa pasta, execute <code>node server.cjs</code> e acesse <code>http://127.0.0.1:3000/?real=1</code>. A página do servidor usa o mesmo contrato em HTTP local.</li>
+        <li>Abra a aba Rede do DevTools, selecione um cenário e compare status e corpo. Para testar uma interrupção real, pare o servidor com Ctrl+C, deixe a página aberta e clique novamente.</li>
+      </ol>
+      <p>Não publique este servidor de demonstração. Ele só responde a leituras locais e não usa banco nem autenticação.</p>
+    </aside>
+  </main>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    // Ativado explicitamente na URL servida por server.cjs.
+    const real = location.hostname === '127.0.0.1' && location.port === '3000' && new URLSearchParams(location.search).get('real') === '1';
+    if (real) {
+      $('modo').textContent = 'HTTP real no seu computador; a opção Sem rede continua sendo simulada.';
+      $('instalacao-api').hidden = true;
+      $('voltar-aula').hidden = true;
+    }
+    const fixture = {tarefas: [{id: 1, donoId: 1, titulo: 'Planejar sprint', status: 'pendente'}]};
+    function casoSimulado(cenario, signal) {
+      const make = (status, body) => new Response(JSON.stringify(body), {status, headers: {'Content-Type': 'application/json'}});
+      if (cenario === 'vazio') return Promise.resolve(make(200, {tarefas: []}));
+      if (cenario === 'invalido') return Promise.resolve(make(200, {itens: []}));
+      if (cenario === 'indisponivel') return Promise.resolve(make(503, {erro: 'Indisponibilidade simulada.'}));
+      if (cenario === 'lento') return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => resolve(make(200, fixture)), 2000);
+        signal.addEventListener('abort', () => {clearTimeout(timer); reject(signal.reason);}, {once:true});
+      });
+      return Promise.resolve(make(200, fixture));
+    }
+    $('cenarios').addEventListener('submit', async event => {
+      event.preventDefault();
+      const cenario = $('cenario').value;
+      const button = $('enviar');
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      button.setAttribute('aria-disabled', 'true');
+      $('resultado').textContent = 'Carregando…';
+      $('payload').textContent = '';
+      try {
+        if (cenario === 'sem-rede') throw new TypeError('Falha de rede simulada');
+        const signal = AbortSignal.timeout(1200);
+        const path = '/api/tarefas?' + new URLSearchParams({cenario});
+        const response = await (real ? fetch(path, {signal}) : casoSimulado(cenario, signal));
+        const dados = await response.json();
+        $('payload').textContent = `HTTP ${response.status}\n${JSON.stringify(dados, null, 2)}`;
+        if (!response.ok) $('resultado').textContent = 'Serviço indisponível. Tente consultar novamente.';
+        else if (!Array.isArray(dados?.tarefas)) $('resultado').textContent = 'A resposta chegou, mas não segue o contrato.';
+        else if (!dados.tarefas.length) $('resultado').textContent = 'Nenhuma tarefa. A consulta deu certo.';
+        else $('resultado').textContent = `Tarefa encontrada: ${dados.tarefas[0].titulo}.`;
+      } catch (error) {
+        if (error.name === 'TimeoutError') $('resultado').textContent = 'Tempo limite: a consulta demorou mais que o permitido.';
+        else if (error instanceof SyntaxError) $('resultado').textContent = 'O servidor devolveu um corpo que não é JSON válido.';
+        else $('resultado').textContent = 'Não foi possível chegar ao servidor. Verifique a conexão e tente de novo.';
+      } finally { button.removeAttribute('aria-disabled'); }
+    });
+  </script>
+</body>
+</html>
