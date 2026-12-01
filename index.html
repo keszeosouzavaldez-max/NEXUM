@@ -1,8 +1,21 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
+<head prefix="og: https://ogp.me/ns#">
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="NEXUM: formação gratuita em inteligência artificial e vibe coding. Do primeiro prompt à engenharia de um produto com aulas, projetos e glossário em português.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="NEXUM">
+  <meta property="og:title" content="NEXUM — Academia gratuita de IA e vibe coding">
+  <meta property="og:description" content="Aprenda em português com aulas, projetos, dossiês e glossário. Sem cadastro.">
+  <link rel="canonical" href="https://keszeosouzavaldez-max.github.io/NEXUM/">
+  <meta property="og:url" content="https://keszeosouzavaldez-max.github.io/NEXUM/">
+  <meta property="og:image" content="https://keszeosouzavaldez-max.github.io/NEXUM/assets/nexum-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NEXUM — Academia gratuita. Aprenda IA e vibe coding em português, com aulas, projetos e dossiês.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#08090f"><title>NEXUM — o futuro se aprende fazendo</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/nexum-symbol.svg" type="image/svg+xml">
@@ -13,7 +26,7 @@
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="header"><a class="brand" href="#inicio" aria-label="NEXUM, início"><img class="brand-mark" src="assets/nexum-symbol.svg" width="32" height="32" alt="">NEXUM<span class="brand-dot">.</span></a><nav aria-label="Navegação principal"><a href="academia.html">Formação</a><a href="academia.html#glossario">Glossário</a><a href="academia.html#referencias">Biblioteca</a><a href="#laboratorio">Laboratório</a></nav><a class="header-cta" href="#offline">Usar offline <span aria-hidden="true">↓</span></a></header>
+<header class="header"><a class="brand" href="#inicio" aria-label="NEXUM, início"><img class="brand-mark" src="assets/nexum-symbol.svg" width="32" height="32" alt="">NEXUM<span class="brand-dot">.</span></a><nav aria-label="Navegação principal"><a href="academia.html">Formação</a><a href="academia.html#glossario">Glossário</a><a href="academia.html#referencias">Biblioteca</a><a href="#laboratorio">Laboratório</a></nav><a class="header-cta" href="#offline" data-online-text="Sobre esta edição ↓">Usar offline <span aria-hidden="true">↓</span></a></header>
 <main id="conteudo">
 <section id="inicio" class="hero section-wrap" aria-labelledby="hero-title">
   <div class="hero-copy">
@@ -38,8 +51,8 @@
   <div class="offline-card">
     <img class="offline-icon" src="assets/icon-192.png" width="94" height="94" alt="">
     <div>
-      <p class="section-tag"><span>✦ / APP NEXUM</span> MODO LOCAL</p>
-      <h2 id="offline-title">Estude <em>sem internet.</em></h2>
+      <p class="section-tag" data-online-text="✦ / NEXUM NA WEB"><span>✦ / APP NEXUM</span> MODO LOCAL</p>
+      <h2 id="offline-title" data-online-text="Estude online.">Estude <em>sem internet.</em></h2>
       <p class="offline-status" data-offline-status role="status">Abra o NEXUM com conexão uma vez para salvar o conteúdo neste dispositivo.</p>
       <p class="offline-update" data-offline-update hidden>Atualização disponível. Feche todas as abas e janelas do NEXUM e reabra para usar a nova versão.</p>
     </div>
@@ -63,7 +76,7 @@
 <section class="section-wrap academy-invite" aria-labelledby="academy-invite-title">
   <div class="academy-invite-inner"><div><p class="section-tag"><span>✳ / ACADEMIA NEXUM</span> FORMAÇÃO ABERTA</p><h2 id="academy-invite-title">Do zero à <em>engenharia.</em></h2><p>Aulas em português, dossiês sobre problemas reais de engenharia, um projeto que evolui com você e um glossário com exemplos. A formação é gratuita, sem cadastro no NEXUM.</p></div><div class="academy-invite-action"><a class="btn btn-primary" href="academia.html">Ver formação completa <span aria-hidden="true">↗</span></a><a href="academia.html#dossies">Explorar dossiês práticos <span aria-hidden="true">↗</span></a><a href="academia.html#pessoas">Pessoas para seguir <span aria-hidden="true">↗</span></a></div></div>
 </section>
-<section id="trilhas" class="section-wrap learning"><div class="section-heading"><div><div class="section-tag"><span>02 / PRIMEIROS PASSOS</span> EXPERIMENTE ANTES DE MERGULHAR</div><h2>Seu primeiro passo<br><em>começa aqui.</em></h2></div><p>Duas trilhas rápidas para experimentar. A formação completa continua na Academia NEXUM. Seu progresso nas etapas fica neste navegador.</p></div><div class="progress-summary"><span>SEU PROGRESSO</span><div class="progress-line"><div id="overall-bar"></div></div><strong id="overall-progress">0 / 8 etapas</strong></div><div id="track-list" class="track-grid"></div></section>
+<section id="trilhas" class="section-wrap learning"><div class="section-heading"><div><div class="section-tag"><span>02 / PRIMEIROS PASSOS</span> EXPERIMENTE ANTES DE MERGULHAR</div><h2>Seu primeiro passo<br><em>começa aqui.</em></h2></div><p>Duas trilhas rápidas para experimentar. A formação completa continua na Academia NEXUM. As marcações são salvas quando o navegador permite.</p></div><div class="progress-summary"><span>SEU PROGRESSO</span><div class="progress-line"><div id="overall-bar"></div></div><strong id="overall-progress">0 / 8 etapas</strong></div><div id="track-list" class="track-grid"></div></section>
 <section id="biblioteca" class="section-wrap library"><div class="section-heading"><div><div class="section-tag"><span>03 / BIBLIOTECA</span> CONHECIMENTO ABERTO</div><h2>Boas ideias começam<br><em>com boas fontes.</em></h2></div><p>Uma seleção inicial para explorar no seu ritmo. <a class="inline-academy-link" href="academia.html#referencias">Veja a biblioteca completa ↗</a></p></div><div class="filters" role="group" aria-label="Filtrar materiais"><button class="filter active" data-filter="todos" aria-pressed="true">Todos</button><button class="filter" data-filter="ia" aria-pressed="false">Fundamentos de IA</button><button class="filter" data-filter="vibe" aria-pressed="false">Vibe coding</button><button class="filter" data-filter="prompts" aria-pressed="false">Prompts</button></div><div id="resource-list" class="resource-grid"></div><p class="fine-print">Conteúdos selecionados em 01/12/2026. Idioma, acesso e planos podem mudar. Alguns serviços podem solicitar cadastro ou oferecer recursos pagos.</p></section>
 <section id="laboratorio" class="lab-outer"><div class="section-wrap lab"><div class="lab-copy"><div class="section-tag"><span>04 / LABORATÓRIO</span> TRANSFORME IDEIAS EM AÇÃO</div><h2>Boas respostas<br>começam com<br><em>boas perguntas.</em></h2><p>Monte um prompt mais claro em poucos passos. Depois, copie e experimente na ferramenta de IA que preferir.</p><div class="lab-tip"><span>✳</span><div><strong>LEMBRETE IMPORTANTE</strong><p>Não compartilhe senhas, dados pessoais sensíveis ou informações confidenciais.</p></div></div></div><form id="prompt-form" class="prompt-card"><div class="prompt-head"><div><span class="tiny">PROMPT BUILDER / 01</span><h3>Construa seu prompt</h3></div><span class="prompt-symbol">↗</span></div><label for="goal">O que você quer fazer? <span>*</span></label><input id="goal" name="goal" placeholder="Ex.: estudar inglês por 20 minutos ao dia" required><label for="context">Qual é o contexto?</label><textarea id="context" name="context" rows="2" placeholder="Ex.: sou iniciante e quero praticar conversação"></textarea><label for="format">Como quer receber a resposta?</label><select id="format" name="format"><option value="uma explicação clara, com exemplos">Explicação com exemplos</option><option value="um passo a passo prático">Passo a passo</option><option value="uma lista de ações priorizadas">Lista de ações</option><option value="um plano de estudos com exercícios">Plano de estudos</option></select><label for="limits">Alguma orientação ou limite?</label><input id="limits" name="limits" placeholder="Ex.: use linguagem simples e não invente fontes"><button class="btn btn-primary full" type="submit">Gerar meu prompt <span>↗</span></button><div id="prompt-result" class="prompt-result" hidden><div class="result-top"><span>SEU PROMPT</span><button type="button" id="copy-prompt">Copiar ↗</button></div><pre id="prompt-output"></pre><div id="copy-status" role="status"></div></div></form></div></section>
 <section id="desafios" class="section-wrap challenges"><div class="section-heading"><div><div class="section-tag"><span>05 / NA PRÁTICA</span> PEQUENAS AÇÕES, GRANDES IDEIAS</div><h2>Conhecimento só ganha<br><em>vida quando aplicado.</em></h2></div><p>Escolha um desafio, coloque a mão na massa e marque quando concluir.</p></div><div class="challenge-grid"><article class="challenge"><span class="challenge-number">DESAFIO 01 / ESTUDOS</span><h3>Seu plano de estudos com IA</h3><p>Escolha um assunto e peça um plano de 7 dias. Informe seu nível e tempo disponível. Avalie o plano e ajuste o que não combinar com sua rotina.</p><label class="check"><input type="checkbox" data-progress="challenge-study"> <span>Concluí este desafio</span></label></article><article class="challenge"><span class="challenge-number">DESAFIO 02 / CRIAÇÃO</span><h3>Da ideia ao protótipo</h3><p>Descreva uma página simples para uma ferramenta de criação com IA. Teste os botões, revise o conteúdo e peça uma melhoria específica.</p><label class="check"><input type="checkbox" data-progress="challenge-build"> <span>Concluí este desafio</span></label></article></div></section>

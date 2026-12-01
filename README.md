@@ -2,6 +2,12 @@
 
 Formação aberta e prática em IA, vibe coding e engenharia de software. A página inicial tem cartas de missão, trilhas rápidas e laboratório de prompts. A **Academia** (`academia.html`) organiza quatro níveis em um leitor de aulas, com exemplos copiáveis, exercícios, quizzes, projetos, guia de ferramentas, glossário e fontes externas. O índice de **Dossiês práticos** (`academia.html#dossies`) reúne aprofundamentos opcionais.
 
+## Edição pública
+
+[Abra o NEXUM na web](https://keszeosouzavaldez-max.github.io/NEXUM/), publicado pelo GitHub Pages a partir da branch `main`. O domínio `nexum.com` já é usado por outra empresa. Nesta edição é possível instalar o app, salvar o progresso e usar offline após a primeira visita com conexão.
+
+O script `scripts/prepare-publish.cjs` existe para hospedagens que exigem pacote próprio (rotas sem `.html`, fontes incorporadas). No GitHub Pages, a publicação é feita enviando a branch `main`; a capa `assets/nexum-share.jpg` e os metadados Open Graph ficam na home e na Academia, com as URLs absolutas deste endereço.
+
 ## Executar e instalar o app offline
 
 Para prévia local, com Python 3, execute na raiz do projeto:

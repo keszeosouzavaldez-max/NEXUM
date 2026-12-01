@@ -2,7 +2,7 @@
 'use strict';
 
 // Bump this whenever a file in PRECACHE changes, so a previous release stays intact until the new one is complete.
-const RELEASE = '2026-12-01.4';
+const RELEASE = '2026-12-01.6';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `nexum-pwa:${encodeURIComponent(SCOPE.pathname)}:`;
 const CACHE = PREFIX + RELEASE;

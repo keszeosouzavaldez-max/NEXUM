@@ -30,15 +30,24 @@
   const failure = () => display('Ainda não está pronto para uso offline. Abra com conexão e tente novamente.', 'notice', true);
   const confirmed = () => display(installed ? 'App instalado. Pronto para uso offline.' : 'Pronto para uso offline.', 'ready');
 
-  if (!/^https?:$/.test(location.protocol) || !window.isSecureContext) {
+  const web = /^https?:$/.test(location.protocol);
+  if (web && window.origin === 'null') {
+    // Some static hosts isolate pages in a sandbox without access to storage or service workers.
+    document.querySelectorAll('[data-online-text]').forEach(element => {element.textContent = element.dataset.onlineText;});
+    if (guide) guide.hidden = true;
+    display('Esta hospedagem exige internet. As marcações ficam só na página aberta; não há instalação nem salvamento de progresso neste link.', 'notice');
+    return;
+  }
+  if (!web || !window.isSecureContext) {
     display('Para instalar e salvar o conteúdo, abra o NEXUM via HTTPS ou em um servidor local (localhost).', 'notice');
     return;
   }
-  if (!('serviceWorker' in navigator)) {
+  let workers;
+  try { workers = navigator.serviceWorker; } catch { /* The browser may block the getter itself. */ }
+  if (!workers) {
     display('O modo offline não está disponível neste navegador ou perfil. Use um navegador compatível fora do modo privado.', 'notice');
     return;
   }
-  const workers = navigator.serviceWorker;
   const activeWorker = () => workers.controller?.scriptURL === script ? workers.controller : null;
   let registration;
 
