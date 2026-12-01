@@ -3,8 +3,7 @@
   'use strict';
   const canvas = document.getElementById('portal-canvas');
   const art = document.querySelector('.hero-art');
-  const toggle = document.querySelector('.motion-toggle');
-  if (!canvas || !art || !toggle || !window.THREE) return;
+  if (!canvas || !art || !window.THREE) return;
 
   let renderer;
   try {
@@ -103,8 +102,8 @@
   const particles = new THREE.Points(particleGeometry,new THREE.PointsMaterial({color:0xc3fff6,size:0.025,transparent:true,opacity:0.7,sizeAttenuation:true}));
   root.add(particles);
 
-  let active = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let visible = true, frame = 0, elapsed = 0, lastTime = 0;
+  let active = window.NexumMotion ? window.NexumMotion.isActive() : !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = true, frame = 0, elapsed = 0, lastTime = 0, contextLost = false;
   let pointerX=0, pointerY=0, currentX=0, currentY=0;
   function resize() {
     const width=art.clientWidth, height=art.clientHeight;
@@ -133,12 +132,10 @@
     frame=requestAnimationFrame(animate);
   }
   function sync() {
-    toggle.setAttribute('aria-pressed',String(active));
-    toggle.innerHTML=active ? 'Pausar movimento 3D <span aria-hidden="true">Ⅱ</span>' : 'Ativar movimento 3D <span aria-hidden="true">▶</span>';
     if (active && visible && !document.hidden && !frame) frame=requestAnimationFrame(animate);
     else if ((!active || !visible || document.hidden) && frame) {cancelAnimationFrame(frame);frame=0;lastTime=0;}
   }
-  toggle.addEventListener('click',()=>{active=!active;sync();});
+  document.addEventListener('nexum:motion',event=>{active=!contextLost && event.detail.active;sync();});
   art.addEventListener('pointermove',event=>{
     if (!active) return;
     const rect=art.getBoundingClientRect();
@@ -151,9 +148,8 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:0.01}).observe(art);
   }
-  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();active=false;art.classList.remove('webgl-ready');toggle.hidden=true;sync();});
+  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();contextLost=true;active=false;art.classList.remove('webgl-ready');sync();});
   resize();
   art.classList.add('webgl-ready');
-  toggle.hidden=false;
   sync();
 })();

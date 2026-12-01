@@ -14,7 +14,7 @@ Acesse `http://localhost:8000`. Não há dependências de instalação ou backen
 
 ## Experiência 3D e acessibilidade
 
-A cena WebGL é gerada por código: portal inspirado em torii, cristal, órbitas e partículas. A animação responde ao movimento do ponteiro e pausa quando a cena sai da tela ou a aba fica oculta. O botão permite pausar ou retomar o movimento; a preferência do sistema por movimento reduzido inicia a cena pausada. Quando WebGL não está disponível, uma arte estática em CSS aparece no lugar.
+A cena WebGL é gerada por código: portal inspirado em torii, cristal, órbitas e partículas. A animação responde ao movimento do ponteiro e pausa quando a cena sai da tela ou a aba fica oculta. As cartas de missão são botões acessíveis por teclado e sugerem caminhos conforme a escolha. Cartas e conteúdos também têm iluminação interativa e revelação ao rolar. O botão permite pausar ou retomar o movimento do site; a preferência do sistema por movimento reduzido inicia a experiência pausada. Quando WebGL não está disponível, uma arte estática em CSS aparece no lugar e o controle de movimento permanece acessível.
 
 ## Privacidade e progresso
 

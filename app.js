@@ -75,3 +75,26 @@ document.getElementById('copy-prompt').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(text); status.textContent = 'Prompt copiado!'; }
   catch (_) { status.textContent = 'Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.'; }
 });
+
+// The mission deck is a choice, not a carousel: every option stays keyboard accessible.
+const missionOptions = {
+  comecar: {message:'Conheça os fundamentos e aprenda a conversar com a IA de forma consciente.', label:'Explorar IA do zero', href:'#trilhas'},
+  estudar: {message:'Experimente criar um plano de estudos adaptado à sua rotina e ao seu nível.', label:'Ver desafio de estudos', href:'#desafios'},
+  trabalhar: {message:'Estruture um pedido para organizar tarefas ou desenvolver uma ideia, sem compartilhar informações confidenciais.', label:'Abrir o laboratório', href:'#laboratorio'},
+  criar: {message:'Dê os primeiros passos para transformar uma ideia em protótipo com vibe coding.', label:'Explorar trilhas', href:'#trilhas'}
+};
+document.querySelectorAll('.mission-card').forEach(card => card.addEventListener('click', () => {
+  const option = missionOptions[card.dataset.mission];
+  if (!option) return;
+  document.querySelectorAll('.mission-card').forEach(item => {
+    const selected = item === card;
+    item.classList.toggle('selected', selected);
+    item.setAttribute('aria-pressed', String(selected));
+  });
+  document.getElementById('mission-message').textContent = option.message;
+  const link = document.getElementById('mission-link');
+  link.href = option.href;
+  link.replaceChildren(document.createTextNode(option.label + ' '));
+  const arrow = document.createElement('span');
+  arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '↗'; link.append(arrow);
+}));
