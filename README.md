@@ -10,7 +10,11 @@ Abra `index.html` em um navegador moderno ou sirva a pasta por HTTP, por exemplo
 python -m http.server 8000
 ```
 
-Acesse `http://localhost:8000`. Não há dependências de instalação ou backend. As fontes tipográficas são carregadas do Google Fonts quando há conexão; fontes locais são usadas como alternativa.
+Acesse `http://localhost:8000`. Não há dependências de instalação ou backend. A cena 3D usa Three.js 0.160.1, incluído em `vendor/` com sua licença MIT. As fontes tipográficas são carregadas do Google Fonts quando há conexão; fontes locais são usadas como alternativa.
+
+## Experiência 3D e acessibilidade
+
+A cena WebGL é gerada por código: portal inspirado em torii, cristal, órbitas e partículas. A animação responde ao movimento do ponteiro e pausa quando a cena sai da tela ou a aba fica oculta. O botão permite pausar ou retomar o movimento; a preferência do sistema por movimento reduzido inicia a cena pausada. Quando WebGL não está disponível, uma arte estática em CSS aparece no lugar.
 
 ## Privacidade e progresso
 
