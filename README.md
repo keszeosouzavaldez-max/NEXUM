@@ -1,6 +1,6 @@
 # NEXUM
 
-Formação aberta e prática em IA, vibe coding e engenharia de software. A página inicial tem portal 3D, cartas de missão, trilhas rápidas e laboratório de prompts. A **Academia** (`academia.html`) organiza quatro níveis em um leitor de aulas, com exemplos copiáveis, exercícios, quizzes, projetos, guia de ferramentas, glossário e fontes externas.
+Formação aberta e prática em IA, vibe coding e engenharia de software. A página inicial tem cartas de missão, trilhas rápidas e laboratório de prompts. A **Academia** (`academia.html`) organiza quatro níveis em um leitor de aulas, com exemplos copiáveis, exercícios, quizzes, projetos, guia de ferramentas, glossário e fontes externas.
 
 ## Executar e instalar o app offline
 
@@ -15,9 +15,9 @@ python -m http.server 8000 --bind 127.0.0.1
 3. No Chrome ou Edge, use **Instalar NEXUM** quando disponível, o ícone na barra de endereço ou a opção do menu. No Android, procure **Instalar app** ou **Adicionar à tela inicial**. No Safari do iPhone/iPad, use **Compartilhar → Adicionar à Tela de Início**; abra o app pelo ícone uma vez com conexão e aguarde **Pronto para uso offline**. Sem opção de instalar, reabra o mesmo endereço na aba: o cache também funciona sem instalar.
 4. Para verificar, encerre o servidor de prévia com **Ctrl+C**, reabra o app ou o endereço e visite uma aula ainda não aberta. Confira o glossário, responda a um quiz e abra um laboratório. Use o mesmo navegador, perfil, endereço e porta; abrir outra origem não transfere o cache nem o progresso.
 
-**Disponível offline:** home e portal 3D (ou sua alternativa estática), Academia, aulas, projetos, quizzes, glossário, índice de referências, progresso, gerador de prompts e os laboratórios de navegador. **Fora do cache:** YouTube, sites e ferramentas externas. A simulação HTTP roda no navegador; o modo HTTP real do exemplo pede o servidor local separado da porta 3000.
+**Disponível offline:** página inicial, Academia, aulas, projetos, quizzes, glossário, índice de referências, progresso, gerador de prompts e os laboratórios de navegador. **Fora do cache:** YouTube, sites e ferramentas externas. A simulação HTTP roda no navegador; o modo HTTP real do exemplo pede o servidor local separado da porta 3000.
 
-O site não requer backend, API nem dependências de execução. As fontes DM Sans e Space Grotesk (SIL OFL 1.1) e o Three.js 0.160.1 (MIT) estão em `vendor/`, com as respectivas licenças. A marca vetorial está em `assets/nexum-logo.svg`, o símbolo transparente em `assets/nexum-symbol.svg` e os ícones de instalação em `assets/`.
+O site não requer backend, API nem dependências de execução. As fontes DM Sans e Space Grotesk estão em `vendor/fonts/`, com as respectivas licenças SIL OFL 1.1. A marca vetorial está em `assets/nexum-logo.svg`, o símbolo transparente em `assets/nexum-symbol.svg` e os ícones de instalação em `assets/`.
 
 ## Como a formação funciona
 
@@ -44,6 +44,6 @@ A formação e os exercícios principais não exigem assinatura. Alguns exercíc
 
 ## Movimento, privacidade e progresso
 
-A página inicial mantém a cena WebGL e alternativa estática, as cartas com luz ao ponteiro e o controle de movimento. Os efeitos respeitam a preferência de movimento reduzido. Pause ou reative pelo botão: a escolha acompanha a navegação na mesma aba. O portal deixa de atualizar fora da tela ou com a aba oculta.
+A página inicial mantém as cartas com luz ao ponteiro e o controle de movimento. Os efeitos respeitam a preferência de movimento reduzido. Pause ou reative pelo botão: a escolha acompanha a navegação na mesma aba.
 
 O progresso da Academia, as etapas rápidas da página inicial e as tarefas da demonstração usam chaves distintas no `localStorage`. O cache do app é separado do progresso. Limpar os dados do site pode remover ambos, e o navegador pode liberar o cache para recuperar espaço. Não há conta nem sincronização. Quizzes e laboratório de prompts são processados no navegador e não enviam respostas a modelos. Links externos estão sujeitos às políticas dos serviços respectivos.

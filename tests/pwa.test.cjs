@@ -118,6 +118,8 @@ test('precache contains core routes and local dependencies and waits for the com
     for (const [, value] of read(name).matchAll(/\burl\(\s*['"]?([^'"\s)]+)['"]?\s*\)/g)) inCache(value);
   }
   for (const {src} of manifest.icons) inCache(src);
+  assert.doesNotMatch(read('index.html'), /portal-canvas|hero-art|scene\.js|three\.min\.js/);
+  assert.ok(!cached.has(absolute('scene.js')) && !cached.has(absolute('vendor/three.min.js')));
   assert.equal(await sw.status(), true);
   cached.delete(absolute('curriculo/senior.js'));
   assert.equal(await sw.status(), false);

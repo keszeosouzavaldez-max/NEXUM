@@ -2,18 +2,18 @@
 'use strict';
 
 // Bump this whenever a file in PRECACHE changes, so a previous release stays intact until the new one is complete.
-const RELEASE = '2026-12-01.1';
+const RELEASE = '2026-12-01.3';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `nexum-pwa:${encodeURIComponent(SCOPE.pathname)}:`;
 const CACHE = PREFIX + RELEASE;
 const PRECACHE = [
   'index.html', 'academia.html', 'offline.html', 'manifest.webmanifest',
-  'styles.css', 'academia.css', 'pwa.css', 'app.js', 'academia.js', 'motion.js', 'scene.js', 'pwa.js',
+  'styles.css', 'academia.css', 'pwa.css', 'app.js', 'academia.js', 'motion.js', 'pwa.js',
   'curriculo/iniciante.js', 'curriculo/junior.js', 'curriculo/pleno.js', 'curriculo/senior.js',
   'curriculo/catalogo.js', 'curriculo/glossario.js',
   'assets/nexum-symbol.svg', 'assets/nexum-logo.svg', 'assets/icon-192.png', 'assets/icon-512.png',
   'assets/icon-maskable.png', 'assets/apple-touch-icon.png',
-  'vendor/three.min.js', 'vendor/fonts/dm-sans-latin.woff2', 'vendor/fonts/space-grotesk-latin.woff2',
+  'vendor/fonts/dm-sans-latin.woff2', 'vendor/fonts/space-grotesk-latin.woff2',
   'laboratorios/painel/index.html', 'laboratorios/painel/painel.css', 'laboratorios/painel/painel.js',
   'laboratorios/api-local/index.html', 'laboratorios/api-local/server.cjs'
 ];

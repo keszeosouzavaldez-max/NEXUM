@@ -9,13 +9,30 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="NEXUM">
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pwa.css">
-  <script src="pwa.js" defer></script><script src="app.js" defer></script><script src="motion.js" defer></script><script src="vendor/three.min.js" defer></script><script src="scene.js" defer></script>
+  <script src="pwa.js" defer></script><script src="app.js" defer></script><script src="motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="header"><a class="brand" href="#inicio" aria-label="NEXUM, início"><img class="brand-mark" src="assets/nexum-symbol.svg" width="32" height="32" alt="">NEXUM<span class="brand-dot">.</span></a><nav aria-label="Navegação principal"><a href="academia.html">Formação</a><a href="academia.html#glossario">Glossário</a><a href="academia.html#referencias">Biblioteca</a><a href="#laboratorio">Laboratório</a></nav><a class="header-cta" href="#offline">Usar offline <span aria-hidden="true">↓</span></a></header>
 <main id="conteudo">
-<section id="inicio" class="hero section-wrap"><div class="hero-grid" aria-hidden="true"></div><div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> SEU PORTAL PARA A NOVA ERA <span class="eyebrow-end"> / 001</span></div><h1>O futuro não<br>se espera.<br><span>Se cria.</span></h1><p>Aprenda a usar inteligência artificial e a criar software com responsabilidade. Do primeiro prompt a um produto que você sabe testar, publicar e manter.</p><div class="hero-actions"><a href="academia.html" class="btn btn-primary">Começar formação <span>↗</span></a><a href="#como-funciona" class="btn btn-text">Explorar o NEXUM <span>↓</span></a></div><div class="hero-note"><span>✦</span> CONTEÚDO CURADO <i></i> APRENDIZADO PRÁTICO <i></i> SEM CADASTRO</div></div><div class="hero-art" aria-hidden="true"><div class="art-grid"></div><canvas id="portal-canvas"></canvas><div class="orb orb-outer"></div><div class="orb orb-middle"></div><div class="orb orb-inner"></div><div class="orb-core"><div class="core-cross">✳</div></div><div class="orbit o1"></div><div class="orbit o2"></div><div class="art-top">NEXUM SYSTEM <span>● LOCAL</span></div><div class="art-bottom"><span>未来を創る<br><small>CREATE YOUR FUTURE</small></span><span>35° 41′ N<br>139° 41′ E</span></div><div class="art-caption">01 / A NEW WAY TO LEARN</div></div><button class="motion-toggle" type="button" hidden>Pausar movimento <span aria-hidden="true">Ⅱ</span></button><div class="scroll-mark">ROLE PARA EXPLORAR <span>↓</span></div></section>
+<section id="inicio" class="hero section-wrap" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> SEU PORTAL PARA A NOVA ERA <span class="eyebrow-end" aria-hidden="true"> / 001</span></div>
+    <h1 id="hero-title">O futuro não se espera. <span>Se cria.</span></h1>
+    <p>Aprenda a usar inteligência artificial e a criar software com responsabilidade. Do primeiro prompt a um produto que você sabe testar, publicar e manter.</p>
+    <div class="hero-actions">
+      <a href="academia.html" class="btn btn-primary">Começar formação <span aria-hidden="true">↗</span></a>
+      <a href="#como-funciona" class="btn btn-text">Explorar o NEXUM <span aria-hidden="true">↓</span></a>
+    </div>
+    <ul class="hero-note" aria-label="Características da formação">
+      <li><span aria-hidden="true">✦</span> Conteúdo curado</li><li>Aprendizado prático</li><li>Sem cadastro</li>
+    </ul>
+    <div class="hero-tools">
+      <button class="motion-toggle" type="button" hidden>Pausar movimento <span aria-hidden="true">Ⅱ</span></button>
+      <span class="scroll-mark" aria-hidden="true">ROLE PARA EXPLORAR <span>↓</span></span>
+    </div>
+  </div>
+</section>
 <div class="ticker" aria-hidden="true"><span>INTELIGÊNCIA ARTIFICIAL</span> ✳ <span>VIBE CODING</span> ✳ <span>CRIATIVIDADE</span> ✳ <span>APRENDIZADO</span> ✳ <span>INTELIGÊNCIA ARTIFICIAL</span> ✳ <span>VIBE CODING</span> ✳</div>
 <section class="section-wrap offline-section" id="offline" aria-labelledby="offline-title">
   <div class="offline-card">
