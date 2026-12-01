@@ -6,11 +6,14 @@
   <meta name="theme-color" content="#08090f">
   <meta name="description" content="Formação gratuita em vibe coding e engenharia de software. Aulas em português, projetos, glossário e curadoria para criar com IA.">
   <title>Academia — NEXUM</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/nexum-symbol.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="NEXUM">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="academia.css">
+  <link rel="stylesheet" href="pwa.css">
+  <script src="pwa.js" defer></script>
   <script src="curriculo/iniciante.js" defer></script>
   <script src="curriculo/junior.js" defer></script>
   <script src="curriculo/pleno.js" defer></script>
@@ -23,7 +26,7 @@
 <body class="academy-page">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="header academy-header">
-    <a class="brand" href="index.html" aria-label="NEXUM, início"><span class="brand-icon" aria-hidden="true">✳</span> NEXUM<span class="brand-dot">.</span></a>
+    <a class="brand" href="index.html" aria-label="NEXUM, início"><img class="brand-mark" src="assets/nexum-symbol.svg" width="32" height="32" alt="">NEXUM<span class="brand-dot">.</span></a>
     <nav class="academy-nav" aria-label="Navegação da academia">
       <a href="#formacao">Formação</a><a href="#ferramentas">Ferramentas</a><a href="#glossario">Glossário</a><a href="#referencias">Biblioteca</a><a href="#pessoas">Pessoas</a>
     </nav>
@@ -48,6 +51,11 @@
           <div class="academy-meter"><progress id="course-progress" value="0" max="100" aria-labelledby="titulo-progresso"></progress><strong id="course-percent" aria-hidden="true">0%</strong></div>
           <p id="course-count" aria-live="polite">Progresso neste navegador</p>
           <a id="course-resume" class="quiet-link" href="#aula-fundamentos-ia">Abrir primeira aula <span aria-hidden="true">↗</span></a>
+          <div class="academy-offline">
+            <p class="offline-status" data-offline-status role="status">Uso offline disponível após preparar o NEXUM neste dispositivo.</p>
+            <p class="offline-update" data-offline-update hidden>Atualização disponível. Feche todas as abas e janelas do NEXUM e reabra para atualizar.</p>
+            <a class="offline-link" href="index.html#offline">Instalar e usar offline</a>
+          </div>
         </div>
       </aside>
       <div class="academy-facts" id="course-facts"></div>
@@ -125,7 +133,7 @@
     </section>
   </main>
   <footer class="footer section-wrap academy-footer">
-    <div><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">✳</span> NEXUM<span class="brand-dot">.</span></a><p>O futuro se aprende fazendo.</p></div>
+    <div><a class="brand" href="index.html"><img class="brand-mark" src="assets/nexum-symbol.svg" width="32" height="32" alt="">NEXUM<span class="brand-dot">.</span></a><p>O futuro se aprende fazendo.</p></div>
     <div class="footer-links"><a href="index.html">Início</a><a href="index.html#laboratorio">Laboratório de prompts</a><a href="#formacao">Voltar ao topo ↑</a></div>
     <div class="footer-end">FORMAÇÃO ABERTA<br><span>ESTUDE. CRIE. REVISE.</span></div>
   </footer>

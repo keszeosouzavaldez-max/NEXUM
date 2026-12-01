@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 276" role="img" aria-labelledby="title">
+  <title id="title">NEXUM — logotipo com monograma de portal torii</title>
+  <rect x="1" y="1" width="898" height="274" rx="36" fill="#090B14" stroke="#31304A" stroke-width="2"/>
+  <g transform="translate(65 65) scale(.196) translate(-268 -275)">
+    <path fill="#B5F9EF" fill-rule="evenodd" d="M294 310 404 342h472l110-32-42 116h-78v68h56l-56 48v440L506 632v262l-94 64V542l-56-48h56v-68h-76zm212 116v58l266 260V426z"/>
+    <path fill="#A98BFF" d="M772 426h94v68l-100 49z"/>
+  </g>
+  <g fill="#F5F5FF" transform="translate(250 90) scale(1.17)">
+    <path d="M0 0h13l44 58V0h13v80H57L13 22v58H0z"/>
+    <path transform="translate(92)" d="M0 0h66v13H14v20h40v13H14v21h52v13H0z"/>
+    <path transform="translate(175)" d="M0 0h17l21 28L59 0h17L47 39l30 41H60L38 50 16 80H-1l30-41z"/>
+    <path transform="translate(274)" d="M0 0h14v53l12 13h22l12-13V0h14v58L53 80H21L0 58z"/>
+    <path transform="translate(370)" d="M0 0h14l27 39L68 0h14v80H68V23L41 60 14 23v57H0z"/>
+    <path fill="#A98BFF" d="M473 67h13v13h-13z"/>
+  </g>
+</svg>

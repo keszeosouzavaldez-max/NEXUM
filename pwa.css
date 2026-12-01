@@ -1,0 +1,49 @@
+/* Brand and offline kit shared by the portal and the Academia. */
+@font-face {
+  font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;
+  src:url('vendor/fonts/dm-sans-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family:'Space Grotesk';font-style:normal;font-weight:400 700;font-display:swap;
+  src:url('vendor/fonts/space-grotesk-latin.woff2') format('woff2');
+}
+.brand-mark {
+  width:1.3em;height:1.3em;vertical-align:-.23em;display:inline-block;margin-inline-end:.33em;
+  filter:drop-shadow(0 0 7px #b5f9ef38);
+}
+.offline-section {padding-block:clamp(2.1rem,5.1vw,4.3rem) 0;scroll-margin-top:1.25rem}
+.offline-card {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(.8rem,3vw,2rem);
+  padding:clamp(1.1rem,3.2vw,2.5rem);border:1px solid #56516f;
+  background:radial-gradient(ellipse at 88% 0,#7b4fc831 0,transparent 63%),linear-gradient(125deg,#141c28,#11111d);
+}
+.offline-icon {width:clamp(58px,8vw,94px);height:auto;display:block}
+.offline-card h2 {font-size:clamp(1.85rem,4vw,3.25rem);line-height:1.05}
+.offline-card .section-tag {margin:0 0 .55rem;line-height:1.5}
+.offline-status {margin:.6rem 0 0;color:#bfc3d7;font-size:.88rem;line-height:1.55}
+.offline-status[data-state='ready'] {color:#b5f9ef;font-weight:700}
+.offline-status[data-state='ready']::before {content:'✓ ';font-family:ui-monospace,monospace}
+.offline-update {color:#d8c6ff;font-size:.82rem;margin-top:.35rem;line-height:1.5}
+.offline-actions {display:grid;gap:.55rem;justify-items:start;align-self:center}
+.offline-actions button,.offline-guide > summary {font-family:inherit}
+.offline-actions .btn {cursor:pointer;min-height:44px;text-align:left}
+.offline-actions .offline-retry {border:1px solid #757990;background:#101421;color:#ecf4ff;padding:.65rem .85rem}
+.offline-guide {grid-column:1/-1;border-top:1px solid #3f435b;padding-top:.5rem}
+.offline-guide > summary {
+  cursor:pointer;min-height:44px;align-content:center;color:#c6fff6;font-size:.9rem;font-weight:700;width:fit-content;
+}
+.offline-guide p,.offline-guide li {font-size:.9rem;max-width:76ch;color:#c5c8da;line-height:1.65}
+.offline-guide ol {padding-left:1.25rem;margin:.5rem 0}
+.offline-guide li + li {margin-top:.35rem}
+.offline-card [hidden], .academy-offline [hidden] {display:none!important}
+.offline-link {color:#b5f9ef;text-decoration:underline;text-underline-offset:.22em;font-weight:700}
+.academy-offline {border-top:1px solid #554f6f;margin-top:.9rem;padding-top:.4rem;font-size:.84rem}
+.academy-offline .offline-link {display:inline-block;padding-block:.48rem 0}
+.offline-fallback {width:min(100% - 2rem,43rem);margin:clamp(2rem,10vw,7rem) auto;padding:clamp(1rem,4vw,3rem);border:1px solid #4e4b65;background:#141423}
+.offline-fallback h1 {font-size:clamp(2rem,6vw,3.7rem);line-height:1.05;letter-spacing:-.04em}
+.offline-fallback > p:not(.section-tag) {color:#c5c8da;margin:1rem 0 1.5rem;line-height:1.65}
+.offline-fallback .offline-link {display:inline-block;margin:.8rem .2rem .3rem 1rem}
+@media (max-width:700px) {
+  .offline-card {grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .offline-actions {grid-column:1/-1;display:flex;flex-wrap:wrap}
+}
